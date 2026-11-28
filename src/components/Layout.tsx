@@ -71,7 +71,7 @@ function Footer() {
         </Link>
         <div className="footer__cols">
           <div className="footer__col">
-            <h2 className="footer__title">Explore</h2>
+            <h2 className="footer__title">Explorar</h2>
             <ul>
               {NAV.map((n) => (
                 <li key={n.to}>
@@ -84,7 +84,7 @@ function Footer() {
             </ul>
           </div>
           <div className="footer__col">
-            <h2 className="footer__title">Contact</h2>
+            <h2 className="footer__title">Contato</h2>
             <ul>
               <li>
                 <a href={instagramUrl(contacts.instagram)} target="_blank" rel="noopener noreferrer">
@@ -103,7 +103,7 @@ function Footer() {
           </div>
         </div>
       </div>
-      <p className="footer__legal">© {new Date().getFullYear()} GNER.MODA — ALL RIGHTS RESERVED</p>
+      <p className="footer__legal">© {new Date().getFullYear()} GNER.MODA — TODOS OS DIREITOS RESERVADOS</p>
     </footer>
   )
 }

@@ -3,6 +3,7 @@ import { contato, fotos, home } from '../data/content'
 import { instagramUrl, useContacts, useReferences } from '../lib/siteData'
 import { listPieces, listPublishedProjects } from '../lib/api'
 import { CATEGORIES, waGeneral } from '../lib/format'
+import { site } from '../config/site'
 import { PieceCard } from '../components/PieceCard'
 import { ProjectRow } from '../components/ProjectRow'
 import { ButtonLink, Img, Star, TextLink, WhatsIcon, staticImg, useAsync, useMeta } from '../components/ui'
@@ -43,6 +44,7 @@ export default function Home() {
           <Img image={staticImg(fotos.hero.src, fotos.hero.w, fotos.hero.h, fotos.hero.alt)} sizes="(max-width: 800px) 100vw, 45vw" eager className="bw" />
         </div>
         <div className="hero__text">
+          <h1 className="sr-only">{site.name} — acervo de moda, pesquisa e criação</h1>
           <nav className="hero__shortcuts" aria-label="Atalhos">
             {ATALHOS.map((a) => (
               <Link key={a.to} to={a.to}>
@@ -60,9 +62,9 @@ export default function Home() {
           <h2 id="h-acervo" className="block__title">Acervo</h2>
           <TextLink to="/acervo">Ver peças</TextLink>
         </div>
-        <div className="tabs" role="list">
+        <div className="tabs">
           {CATEGORIES.map((c) => (
-            <Link key={c.value} role="listitem" className="tab" to={`/acervo?cat=${c.value}`}>
+            <Link key={c.value} className="tab" to={`/acervo?cat=${c.value}`}>
               {c.label}
             </Link>
           ))}
