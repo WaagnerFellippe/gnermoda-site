@@ -7,6 +7,7 @@ import { Logo } from './ui'
 import { ThemeToggle } from './ThemeToggle'
 import { BagLink } from './Bag'
 import { CursorDot } from './CursorDot'
+import { WritingLogo } from './WritingLogo'
 
 const NAV = [
   { to: '/', label: 'Home', end: true },
@@ -33,7 +34,7 @@ export function Layout() {
       </a>
       <header className="header">
         <Link to="/" className="header__logo" aria-label={`${site.name} — início`}>
-          <Logo />
+          <WritingLogo playOnLoad={pathname === '/'} />
         </Link>
         <div className="header__tools">
           <BagLink />

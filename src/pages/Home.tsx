@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
 import { contato, fotos, home } from '../data/content'
 import { instagramUrl, useContacts, useReferences } from '../lib/siteData'
@@ -109,7 +110,7 @@ export default function Home() {
           <h2 id="h-ref" className="block__title">Referências</h2>
           <TextLink to="/referencias">Ver referências</TextLink>
         </div>
-        <RefGrid />
+        <RefGrid carousel />
       </section>
 
       <section className="block block--contact" aria-labelledby="h-contato">
@@ -135,11 +136,11 @@ export default function Home() {
   )
 }
 
-export function RefGrid() {
+export function RefGrid({ carousel = false }: { carousel?: boolean }) {
   const referencias = useReferences()
   if (!referencias.length) return null
-  return (
-    <ul className="refs">
+  const list = (copy = false) => (
+    <ul className="refs" aria-hidden={copy || undefined}>
       {referencias.map((r) => {
         const media = (
           <div className="ref__media">
@@ -172,7 +173,7 @@ export function RefGrid() {
           <li key={r.id} className="ref">
             {r.url ? (
               // o card inteiro (foto + nome) leva ao perfil
-              <a className="ref__card" href={r.url} target="_blank" rel="noopener noreferrer">
+              <a className="ref__card" href={r.url} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined}>
                 {media}
                 {text}
                 <span className="sr-only"> (abre em nova aba)</span>
@@ -187,5 +188,19 @@ export function RefGrid() {
         )
       })}
     </ul>
+  )
+  if (!carousel) return list()
+  // carrossel: a lista se repete em sequência para o giro não ter emenda e
+  // sempre cobrir a tela toda; as cópias ficam escondidas de leitores de tela e do teclado
+  const copies = Math.max(2, Math.ceil(12 / referencias.length))
+  return (
+    <div className="refs-marquee" style={{ ['--count' as string]: referencias.length, ['--copies' as string]: copies }}>
+      <div className="refs-marquee__track">
+        {list()}
+        {Array.from({ length: copies - 1 }, (_, i) => (
+          <Fragment key={i}>{list(true)}</Fragment>
+        ))}
+      </div>
+    </div>
   )
 }

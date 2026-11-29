@@ -136,7 +136,7 @@ export default function Acervo() {
       <div className="grid grid--3">
         {loading && Array.from({ length: 6 }, (_, i) => <div key={i} className="skeleton skeleton--card" />)}
         {result.map((p) => (
-          <PieceCard key={p.id} piece={p} />
+          <PieceCard key={p.id} piece={p} level={2} />
         ))}
       </div>
       {!loading && !error && result.length === 0 && (

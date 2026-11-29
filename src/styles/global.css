@@ -142,7 +142,9 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .star { position: absolute; fill: var(--red); pointer-events: none; z-index: 0; }
 .star--corner { width: clamp(220px, 34vw, 520px); right: calc(-1 * var(--pad) - 9%); top: -1rem; transform: rotate(-24deg); }
 .star--hero { width: clamp(180px, 22vw, 340px); right: -2%; top: 2%; transform: rotate(-30deg); z-index: 2; }
-.star--hero-low { width: clamp(200px, 26vw, 420px); left: calc(-1 * var(--pad) - 8%); bottom: -8%; transform: rotate(-12deg); }
+.star--hero-low { width: clamp(200px, 26vw, 420px); left: calc(-1 * var(--pad) - 8%); bottom: -8%; transform: rotate(-12deg); animation: star-spin 48s linear infinite; }
+@keyframes star-spin { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .star--hero-low { animation: none; } }
 .star--about { width: clamp(220px, 30vw, 460px); left: 28%; bottom: 6%; transform: rotate(-58deg); opacity: 1; }
 .star--contact { width: 360px; right: -6%; bottom: -40px; transform: rotate(-20deg); }
 .block--contact > *:not(.star) { position: relative; z-index: 1; }
@@ -239,7 +241,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .switch input { width: 1.1rem; height: 1.1rem; accent-color: var(--red); }
 
 /* ---------- Grade de peças -------------------------------------------- */
-.grid { display: grid; gap: clamp(.8rem, 1.8vw, 1.5rem); position: relative; z-index: 1; }
+.grid { display: grid; gap: clamp(.4rem, .8vw, .75rem); position: relative; z-index: 1; }
 .grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 @media (max-width: 62.5em) { .grid--4 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -289,7 +291,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 @media (max-width: 40em) { .prow { grid-template-columns: 1fr; } }
 
 /* ---------- Referências ----------------------------------------------- */
-.refs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.8rem, 1.8vw, 1.5rem); position: relative; z-index: 1; }
+.refs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.4rem, .8vw, .75rem); position: relative; z-index: 1; }
 .ref__card { position: relative; display: block; color: inherit; text-decoration: none; }
 .ref__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--gray); display: flex; align-items: center; justify-content: center; margin-bottom: .6rem; }
 .ref__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
@@ -752,18 +754,63 @@ body::after {
   .pstack__img { transition: none; }
 }
 
-/* ---------- Cursor: esfera vermelha que segue o mouse ----------------- */
+/* ---------- Cursor: esfera vermelha no lugar da seta ------------------ */
+/* a seta some só depois que o mouse mexe (sem JS, nada muda) */
+html.has-cursor-dot, html.has-cursor-dot * { cursor: none !important; }
+html.has-cursor-dot :is(input:not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"]) { cursor: text !important; }
 .cursor-dot {
   position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none;
-  width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+  width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+  border: 1.5px solid transparent;
   background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--red) 55%, #fff) 0%, var(--red) 45%, var(--red-deep) 100%);
   box-shadow: 0 2px 8px -2px rgba(0, 0, 0, .35);
-  opacity: 0; transition: opacity .25s, width .2s var(--ease), height .2s var(--ease), margin .2s var(--ease), background .2s, border-color .2s;
+  opacity: 0;
+  transition: opacity .2s, width .2s var(--ease), height .2s var(--ease), margin .2s var(--ease), background .2s, border-color .2s;
 }
 .cursor-dot.is-on { opacity: 1; }
 /* sobre links e botões a esfera vira um anel vazado, para não cobrir o texto */
-.cursor-dot { border: 1.5px solid transparent; }
 .cursor-dot.is-link {
-  width: 34px; height: 34px; margin: -17px 0 0 -17px;
-  background: transparent; box-shadow: none; border-color: var(--red);
+  width: 36px; height: 36px; margin: -18px 0 0 -18px;
+  background: transparent; box-shadow: 0 0 0 1px rgba(255, 255, 255, .5); border-color: var(--red);
+}
+/* em campos de texto aparece o cursor de digitação no lugar da esfera */
+.cursor-dot.is-text { opacity: 0; }
+
+/* ---------- Logo "escrevendo" (1ª vez na home e no hover) ------------- */
+.wlogo__stroke {
+  fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round;
+  stroke-dasharray: var(--len, 4000); stroke-dashoffset: var(--len, 4000);
+  animation: wlogo-draw .55s cubic-bezier(.4, 0, .2, 1) var(--d, 0s) forwards,
+             wlogo-fade .35s ease calc(var(--dur) + .15s) forwards;
+}
+.wlogo__ink { transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(0); animation: wlogo-ink var(--dur) cubic-bezier(.45, .05, .35, 1) .2s forwards; }
+@keyframes wlogo-draw { to { stroke-dashoffset: 0; } }
+@keyframes wlogo-fade { to { opacity: 0; } }
+@keyframes wlogo-ink { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .wlogo__stroke { display: none; }
+  .wlogo__ink { animation: none; transform: none; }
+}
+
+/* ---------- Carrossel de referências (home) ---------------------------- */
+.refs-marquee {
+  --ref-w: clamp(170px, 21vw, 300px); --ref-gap: clamp(.4rem, .8vw, .75rem);
+  position: relative; z-index: 1; overflow: hidden;
+  /* bordas somem suavemente */
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+.refs-marquee__track {
+  display: flex; gap: var(--ref-gap); width: max-content;
+  animation: refs-scroll calc(var(--count) * 10s) linear infinite;
+}
+.refs-marquee .refs { display: flex; gap: var(--ref-gap); }
+.refs-marquee .ref { width: var(--ref-w); flex: none; container-type: inline-size; }
+/* pausa quando o mouse ou o teclado está num card */
+.refs-marquee:hover .refs-marquee__track, .refs-marquee:focus-within .refs-marquee__track { animation-play-state: paused; }
+/* cada cópia tem a mesma largura (lista + um espaço): andar uma cópia fecha o ciclo */
+@keyframes refs-scroll { to { transform: translateX(calc((-100% - var(--ref-gap)) / var(--copies))); } }
+@media (prefers-reduced-motion: reduce) {
+  .refs-marquee { overflow-x: auto; mask-image: none; }
+  .refs-marquee__track { animation: none; }
+  .refs-marquee .refs[aria-hidden] { display: none; }
 }
