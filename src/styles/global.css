@@ -669,3 +669,62 @@ body::after {
   .theme-btn { width: 2.4rem; padding: .35rem; justify-content: center; }
   .header__tools { gap: .4rem; }
 }
+
+/* =====================================================================
+   PROJETOS DA HOME — cards de ponta a ponta empilhados no scroll
+   ===================================================================== */
+.block--projects { --card-h: min(88svh, 860px); }
+.pstack {
+  list-style: none; padding: 0; margin: 0;
+  /* sai da coluna central e ocupa a largura toda da tela */
+  margin-inline: calc(50% - 50vw); width: 100vw;
+}
+.pstack__card {
+  position: sticky; top: calc((100svh - var(--card-h)) / 2);
+  height: var(--card-h); min-height: 30rem; overflow: hidden;
+  background: #0c0a09; color: #f3efe8;
+  /* o card coberto recua e escurece enquanto o próximo sobe */
+  transform: scale(calc(1 - var(--covered, 0) * .06));
+  filter: brightness(calc(1 - var(--covered, 0) * .45));
+  transform-origin: 50% 0;
+  will-change: transform;
+}
+.pstack__card + .pstack__card { margin-top: 12svh; }
+.pstack__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.pstack__card:hover .pstack__img, .pstack__card:focus-within .pstack__img { transform: scale(1.03); }
+.pstack__shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .55) 62%, rgba(0, 0, 0, .92) 100%);
+}
+.pstack__body {
+  position: absolute; inset: auto 0 0 0; z-index: 1;
+  max-width: var(--max); margin: 0 auto; padding: 0 var(--pad) clamp(2rem, 6vw, 4.5rem);
+}
+.pstack__meta { font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: #e9e4db; margin-bottom: .8rem; }
+.pstack__title {
+  font-family: var(--display); font-weight: 800; font-style: italic; font-stretch: 74%;
+  font-size: clamp(2.6rem, 7vw, 6.2rem); line-height: .9; letter-spacing: -.005em; text-transform: uppercase;
+  color: #fff; max-width: 16ch; margin-bottom: 1rem;
+}
+.pstack__link { color: inherit; text-decoration: none; }
+/* o card inteiro é clicável */
+.pstack__link::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+.pstack__card:has(.pstack__link:focus-visible) { outline: 3px solid #fff; outline-offset: -6px; }
+.pstack__link:focus-visible { outline: none; }
+.pstack__desc { max-width: 38rem; font-size: clamp(1rem, 1.3vw, 1.1rem); line-height: 1.5; color: #f3efe8; margin-bottom: 1.4rem; }
+.pstack__cta {
+  display: inline-flex; align-items: center; gap: .6rem; min-height: 48px; padding: .7rem 1.15rem;
+  border: 1px solid #fff; color: #fff; text-transform: uppercase; font-size: .86rem; letter-spacing: .08em;
+  transition: background .2s var(--ease), color .2s var(--ease);
+}
+.pstack__card:hover .pstack__cta { background: #fff; color: #0c0a09; }
+.pstack__end { display: flex; justify-content: center; padding-top: clamp(2.5rem, 6vw, 4rem); position: relative; z-index: 1; }
+@media (max-width: 47.5em) {
+  .block--projects { --card-h: 78svh; }
+  .pstack__card { min-height: 26rem; }
+  .pstack__card + .pstack__card { margin-top: 8svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pstack__card { transform: none; filter: none; }
+  .pstack__img { transition: none; }
+}

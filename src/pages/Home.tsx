@@ -4,7 +4,7 @@ import { instagramUrl, useContacts, useReferences } from '../lib/siteData'
 import { listPieces, listPublishedProjects } from '../lib/api'
 import { CATEGORIES, waGeneral } from '../lib/format'
 import { PieceCard } from '../components/PieceCard'
-import { ProjectRow } from '../components/ProjectRow'
+import { ProjectStack } from '../components/ProjectStack'
 import { ButtonLink, Img, Star, TextLink, WhatsIcon, staticImg, useAsync, useMeta } from '../components/ui'
 
 const ATALHOS = [
@@ -75,17 +75,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="block" aria-labelledby="h-projetos">
+      <section className="block block--projects" aria-labelledby="h-projetos">
         <div className="block__head">
           <h2 id="h-projetos" className="block__title">Projetos</h2>
-          <TextLink to="/projetos">Ver projetos</TextLink>
         </div>
-        <div className="plist">
-          {projs.map((p) => (
-            <ProjectRow key={p.id} project={p} />
-          ))}
-          {!projects.loading && projs.length === 0 && <p className="muted">Novos projetos em breve.</p>}
-        </div>
+        {projs.length > 0 && <ProjectStack projects={projs} />}
+        {!projects.loading && projs.length === 0 && <p className="muted">Novos projetos em breve.</p>}
+        {projs.length > 0 && (
+          <div className="pstack__end">
+            <ButtonLink to="/projetos">Ver todos os projetos</ButtonLink>
+          </div>
+        )}
       </section>
 
       <section className="block block--split" aria-labelledby="h-sobre">
