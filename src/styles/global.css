@@ -181,7 +181,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
   --mx: .5; --my: .5;
   --hh: max(30rem, 100svh); /* altura da hero */
   position: relative; z-index: 2; isolation: isolate;
-  width: 100vw; margin-inline: calc(50% - 50vw); margin-top: calc(-1rem - var(--header-h, 5rem)); margin-bottom: 4rem;
+  width: 100vw; margin-inline: calc(50% - 50vw); margin-top: calc(-1rem - var(--header-h, 5rem)); margin-bottom: 8rem;
   height: max(30rem, 100svh);
   display: flex; align-items: center; background: #2b2826; color: #f3efe8;
 }
@@ -256,7 +256,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 /* Fotos sempre em cores (o efeito preto e branco foi removido a pedido) */
 .bw, .bw-hover { filter: none; }
 
-.block { position: relative; padding: 3rem 0 0; margin-top: 2rem; }
+.block { position: relative; padding: 6rem 0 0; margin-top: 4rem; }
 .block__head {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem;
   border-top: 1px solid var(--ink); padding-top: 1rem; margin-bottom: 1.6rem;
@@ -921,18 +921,10 @@ html.has-cursor-dot :is(input:not([type="checkbox"]):not([type="radio"]), textar
 .topbar.is-over .header__logo { filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .5)); }
 
 /* ---------- Cards de peça no formato da Hering --------------------------
-   Imagem 4:5 em fundo cinza-claro com cantos levemente arredondados, produto
-   grande, pouco espaço entre os cards. Texto e botão da sacola não mudam. */
-.pcard__media {
-  aspect-ratio: 4 / 5; border-radius: 8px; background: #ecebe7;
-}
+   Imagem 4:5 em fundo branco, produto grande, pouco espaço entre os cards.
+   Texto, selo de status e botão da sacola seguem o padrão do site. */
+.pcard__media { aspect-ratio: 4 / 5; background: #fff; }
 .pcard__media img { padding: 4%; }
-.pcard .badge {
-  left: .5rem; top: .5rem; border: 0; border-radius: 999px; padding: .25rem .6rem;
-  background: rgba(255, 255, 255, .92); color: #0c0a09; font-size: .64rem;
-}
-.pcard .badge--disponivel { background: var(--red-fill); color: #fff; }
-.pcard .badge--off { color: var(--red-deep); }
 .grid:has(> .pcard-wrap) { gap: 8px; }
 .pcard__info { padding-top: .6rem; }
 @media (max-width: 47.5em) {
