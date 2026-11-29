@@ -180,13 +180,19 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .hero {
   --mx: .5; --my: .5;
   position: relative; isolation: isolate; overflow: hidden;
-  width: 100vw; margin-inline: calc(50% - 50vw); margin-top: -1rem; margin-bottom: 4rem;
-  height: max(26rem, calc(100svh - var(--header-h, 7rem)));
+  width: 100vw; margin-inline: calc(50% - 50vw); margin-top: calc(-1rem - var(--header-h, 5rem)); margin-bottom: 4rem;
+  height: max(30rem, 100svh);
   display: flex; align-items: center; background: #2b2826; color: #f3efe8;
 }
 .hero__bg { position: absolute; inset: -2%; z-index: 0;
   transform: translate3d(calc((var(--mx) - .5) * -18px), calc((var(--my) - .5) * -12px), 0) scale(1.02); }
 .hero__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 100%; }
+/* preto descendo para o transparente no topo: o menu branco fica legível */
+.hero::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; z-index: 1; pointer-events: none;
+  height: calc(var(--header-h, 5rem) * 2.6);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .72), rgba(0, 0, 0, .35) 45%, transparent);
+}
 /* escurece um pouco a porta do lado do texto para a leitura */
 .hero::after {
   content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -201,7 +207,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .hero.is-lit .hero__light { opacity: 1; }
 .hero__text {
   position: relative; z-index: 2; width: 100%; max-width: var(--max); margin: 0 auto;
-  padding: clamp(1.5rem, 4vh, 3rem) var(--pad);
+  padding: calc(var(--header-h, 5rem) + clamp(.5rem, 2vh, 1.5rem)) var(--pad) clamp(1.5rem, 4vh, 3rem);
   display: flex; flex-direction: column; align-items: flex-end; text-align: right;
   transform: translate3d(calc((var(--mx) - .5) * 14px), calc((var(--my) - .5) * 10px), 0);
 }
@@ -231,7 +237,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
   .hero::after { background:
     linear-gradient(to bottom, rgba(10, 8, 7, .35), transparent 30%),
     linear-gradient(to bottom, transparent 58%, rgba(10, 8, 7, .7) 78%, rgba(10, 8, 7, .9) 100%); }
-  .hero__text { align-items: flex-start; text-align: left; justify-content: space-between; padding-block: 1rem 1.4rem; }
+  .hero__text { align-items: flex-start; text-align: left; justify-content: space-between; padding-top: calc(var(--header-h, 4.5rem) + .6rem); padding-bottom: 1.4rem; }
   .hero__shortcuts { margin-bottom: 0; }
   .hero .lead { margin-top: auto; }
   .hero__text > * { max-width: 100%; }
@@ -488,9 +494,10 @@ body::after {
 ::selection { background: var(--red-fill); color: #fff; }
 
 /* Cabeçalho: assinatura à esquerda, menu e botão de tema à direita */
-.header { padding-block: 1.6rem; }
+.header { padding-block: .85rem; }
 .header__logo { color: var(--ink); }
 .logo { display: block; width: clamp(150px, 15vw, 210px); height: auto; overflow: visible; }
+.header .logo { width: clamp(118px, 10.5vw, 158px); }
 .header__tools { display: flex; align-items: center; gap: .6rem; order: 3; }
 .nav { margin-left: auto; }
 .nav__link { font-weight: 500; letter-spacing: .01em; }
@@ -544,7 +551,8 @@ body::after {
 .hero__media, .ref__media, .prow__media { background: var(--gray); }
 
 /* Peças: cartões claros "de papel" sobre o fundo, com a foto recortada */
-.pcard__media, .piece__main, .piece__thumbs button { background: var(--card); box-shadow: var(--shadow); }
+.pcard__media { background: var(--card); }
+.piece__main, .piece__thumbs button { background: var(--card); box-shadow: var(--shadow); }
 .piece__thumbs button { border-color: transparent; }
 .piece__thumbs button[aria-selected='true'] { outline: 2px solid var(--red); outline-offset: 2px; }
 .badge { background: var(--paper); color: var(--ink); border-color: var(--ink); }
@@ -864,3 +872,19 @@ html.has-cursor-dot :is(input:not([type="checkbox"]):not([type="radio"]), textar
   .refs-marquee__track { animation: none; }
   .refs-marquee .refs[aria-hidden] { display: none; }
 }
+
+/* ---------- Menu: sobre a hero e preso no topo ------------------------- */
+.topbar { position: sticky; top: 0; z-index: 50; transition: background-color .3s var(--ease), color .3s var(--ease); }
+/* depois de rolar: bege principal a 90% com desfoque do que passa por trás */
+.topbar.is-stuck {
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 1px 0 var(--line);
+}
+/* sobre a hero: sem fundo, tipografia branca */
+.topbar.is-over { color: #fff; }
+.topbar.is-over .header__logo, .topbar.is-over .nav__link, .topbar.is-over .menu-btn { color: #fff; }
+.topbar.is-over .nav__link.active { color: #fff; }
+.topbar.is-over .nav__link.active::after { transform: scaleX(1); }
+.topbar.is-over .bag-link, .topbar.is-over .theme-btn, .topbar.is-over .menu-btn { color: #fff; border-color: rgba(255, 255, 255, .55); }
+.topbar.is-over .bag-link:hover, .topbar.is-over .theme-btn:hover { color: #fff; border-color: #fff; }

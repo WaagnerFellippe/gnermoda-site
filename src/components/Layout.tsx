@@ -26,9 +26,9 @@ export function Layout() {
     window.scrollTo(0, 0)
   }, [pathname])
 
-  // altura do cabeçalho em --header-h: a hero da home ocupa exatamente o resto da tela
+  // altura do cabeçalho em --header-h (a hero da home fica por baixo dele)
   useEffect(() => {
-    const header = document.querySelector<HTMLElement>('.header')
+    const header = document.querySelector<HTMLElement>('.topbar')
     if (!header) return
     const set = () => document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`)
     set()
@@ -37,12 +37,42 @@ export function Layout() {
     return () => ro.disconnect()
   }, [])
 
+  // estado do menu: sobre a hero (texto branco, sem fundo) ou preso no topo
+  // depois de rolar (fundo bege 90% com desfoque)
+  const [over, setOver] = useState(false)
+  const [stuck, setStuck] = useState(false)
+  useEffect(() => {
+    let frame = 0
+    const check = () => {
+      frame = 0
+      const hero = document.querySelector('.hero')
+      const h = document.querySelector<HTMLElement>('.topbar')?.offsetHeight ?? 0
+      setOver(!!hero && hero.getBoundingClientRect().bottom > h)
+      setStuck(window.scrollY > 2)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(check)
+    }
+    check()
+    // a hero aparece só depois que a página carrega: confere de novo logo em seguida
+    const t = window.setTimeout(check, 60)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.clearTimeout(t)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [pathname])
+
   return (
     <>
       <CursorDot />
       <a className="skip" href="#conteudo">
         Pular para o conteúdo
       </a>
+      <div className={`topbar ${open ? 'is-stuck' : over ? 'is-over' : stuck ? 'is-stuck' : ''}`}>
       <header className="header">
         <Link to="/" className="header__logo" aria-label={`${site.name} — início`}>
           <WritingLogo playOnLoad={pathname === '/'} />
@@ -67,6 +97,7 @@ export function Layout() {
           ))}
         </nav>
       </header>
+      </div>
       <main id="conteudo" tabIndex={-1}>
         <Outlet />
       </main>
