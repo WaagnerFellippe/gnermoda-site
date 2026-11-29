@@ -50,7 +50,14 @@ export function ProjectStack({ projects }: { projects: Project[] }) {
         const meta = [p.category, p.artist].filter(Boolean).join(' · ')
         return (
           <li key={p.id} className="pstack__card" style={{ zIndex: i + 1 }}>
-            {cover && <Img image={cover} sizes="100vw" className="pstack__img" alt="" />}
+            {cover && (
+              <div className="pstack__media" aria-hidden="true">
+                {/* fundo: a mesma foto ampliada e desfocada preenche o 16:9 */}
+                <Img image={cover} sizes="40vw" className="pstack__bg" alt="" />
+                {/* frente: a foto inteira, sem cortar a pessoa */}
+                <Img image={cover} sizes="(max-width: 760px) 60vw, 40vw" className="pstack__img" alt="" />
+              </div>
+            )}
             <div className="pstack__shade" aria-hidden="true" />
             <div className="pstack__body">
               {meta && <p className="pstack__meta">{meta}</p>}
