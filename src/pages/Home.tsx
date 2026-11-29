@@ -7,6 +7,7 @@ import { CATEGORIES, waGeneral } from '../lib/format'
 import { PieceCard } from '../components/PieceCard'
 import { ProjectStack } from '../components/ProjectStack'
 import { HeroScene } from '../components/HeroScene'
+import { InstagramFeed } from '../components/InstagramFeed'
 import { Arrow, ButtonLink, Img, Star, TextLink, WhatsIcon, staticImg, useAsync, useMeta } from '../components/ui'
 
 
@@ -102,6 +103,8 @@ export default function Home() {
         </div>
         <RefGrid carousel />
       </section>
+
+      <InstagramFeed />
 
       <section className="block block--contact" aria-labelledby="h-contato">
         <Star className="star--contact" />

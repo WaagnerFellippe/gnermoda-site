@@ -961,3 +961,31 @@ html.has-cursor-dot :is(input:not([type="checkbox"]):not([type="radio"]), textar
 
 /* telas ultra wide: mais zoom para a foto cobrir a largura toda */
 @media (min-aspect-ratio: 13/5) { .hero__bg img { --z: 2.6; } }
+
+/* ---------- Acompanhe-me: últimos posts do Instagram -------------------- */
+.insta-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; position: relative; z-index: 1; }
+.insta-post { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--gray); color: #fff; text-decoration: none; }
+.insta-post img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.insta-post__tag {
+  position: absolute; top: .6rem; left: .6rem; padding: .2rem .5rem; font-size: .68rem; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; background: rgba(0, 0, 0, .55); color: #fff;
+}
+/* legenda aparece por cima, de baixo para cima, ao passar o mouse */
+.insta-post__caption {
+  position: absolute; inset: auto 0 0 0; padding: 2.4rem 1rem 1rem; font-size: .9rem; line-height: 1.45;
+  background: linear-gradient(to top, rgba(0, 0, 0, .8), transparent);
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+  opacity: 0; transform: translateY(8px); transition: opacity .3s var(--ease), transform .3s var(--ease);
+}
+.insta-post:hover img, .insta-post:focus-visible img { transform: scale(1.04); }
+.insta-post:hover .insta-post__caption, .insta-post:focus-visible .insta-post__caption { opacity: 1; transform: none; }
+.insta-post:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+@media (hover: none) { .insta-post__caption { display: none; } }
+.insta-empty { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.insta-empty .lead { max-width: 34rem; }
+@media (max-width: 47.5em) {
+  /* celular: posts lado a lado, rolando para o lado */
+  .insta-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); scroll-padding-inline: var(--pad); }
+  .insta-grid > * { scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) { .insta-post img, .insta-post__caption { transition: none; } }
