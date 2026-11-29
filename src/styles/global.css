@@ -686,7 +686,13 @@ body::after {
    à direita (fotos verticais não são cortadas) e uma cópia desfocada
    dela preenche o fundo.
    ===================================================================== */
-.block--projects { --card-w: min(100vw, var(--max)); --card-h: calc(var(--card-w) * 9 / 16); }
+/* o card cabe sempre inteiro na tela: se a altura da janela não comporta o 16:9
+   na largura toda, ele estreita (mantendo a proporção) e fica centralizado */
+.block--projects {
+  --card-gap: 1.5rem;
+  --card-w: min(100vw, var(--max), (100svh - var(--card-gap) * 2) * 16 / 9);
+  --card-h: calc(var(--card-w) * 9 / 16);
+}
 .pstack {
   list-style: none; padding: 0; margin: 0;
   /* sai da coluna de texto e ocupa a largura toda, até o limite do site */
@@ -744,7 +750,7 @@ body::after {
 .pstack__end { display: flex; justify-content: center; padding-top: clamp(2.5rem, 6vw, 4rem); position: relative; z-index: 1; }
 @media (max-width: 47.5em) {
   /* celular: card em pé, 9:16, com o texto por cima da foto */
-  .block--projects { --card-h: calc(var(--card-w) * 16 / 9); }
+  .block--projects { --card-gap: 1rem; --card-w: min(100vw, (100svh - var(--card-gap) * 2) * 9 / 16); --card-h: calc(var(--card-w) * 16 / 9); }
   .pstack__card { aspect-ratio: 9 / 16; }
   .pstack__card + .pstack__card { margin-top: 6svh; }
   .pstack__img { object-position: 50% 30%; transform-origin: 50% 30%; }
