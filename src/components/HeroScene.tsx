@@ -49,10 +49,10 @@ export function HeroScene({ alt, children }: { alt: string; children: ReactNode 
       <div className="hero__bg">
         <img
           src="/static/gner/hero-wide.webp"
-          srcSet="/static/gner/hero-wide-sm.webp 1800w, /static/gner/hero-wide.webp 3200w"
-          sizes="100vw"
-          width={3200}
-          height={1778}
+          srcSet="/static/gner/hero-wide-sm.webp 2200w, /static/gner/hero-wide.webp 3600w"
+          sizes="(max-width: 800px) 432vh, 486vh"
+          width={3600}
+          height={2000}
           alt={alt}
           fetchPriority="high"
           decoding="async"

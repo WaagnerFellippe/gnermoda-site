@@ -79,7 +79,6 @@ export function Layout() {
         </Link>
         <div className="header__tools">
           <BagLink />
-          <ThemeToggle />
         <button
           className="menu-btn"
           aria-expanded={open}
@@ -148,7 +147,10 @@ function Footer() {
           </div>
         </div>
       </div>
-      <p className="footer__legal">© {new Date().getFullYear()} GNER.MODA — TODOS OS DIREITOS RESERVADOS</p>
+      <div className="footer__bottom">
+        <p className="footer__legal">© {new Date().getFullYear()} GNER.MODA — TODOS OS DIREITOS RESERVADOS</p>
+        <ThemeToggle />
+      </div>
     </footer>
   )
 }
