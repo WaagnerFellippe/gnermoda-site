@@ -259,7 +259,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 .block { position: relative; padding: 6rem 0 0; margin-top: 4rem; }
 .block__head {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem;
-  border-top: 1px solid var(--ink); padding-top: 1rem; margin-bottom: 1.6rem;
+  padding-top: 1rem; margin-bottom: 1.6rem;
 }
 .block__title { font: 800 min(clamp(2rem, 4.4vw, 3.4rem), 100cqi / 8.6)/.95 var(--display); font-stretch: 105%; text-transform: uppercase; color: var(--red); }
 .block--split { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
@@ -291,7 +291,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 
 /* ---------- Filtros ---------------------------------------------------- */
 .filters { position: relative; z-index: 1; margin-bottom: 2rem; }
-.filters .tabs { border-bottom: 1px solid var(--line); padding-bottom: .4rem; }
+.filters .tabs { padding-bottom: .4rem; }
 .filters__row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
 .filters__label { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-right: .4rem; }
 .filters__more { display: grid; gap: .8rem; margin-top: 1rem; padding: 1rem; background: #f7f7f7; }
@@ -527,7 +527,7 @@ body::after {
 /* Tipografia de impacto: caixa alta, itálica, condensada, vermelha (ref. 2) */
 .page-title, .block__title, .piece__name {
   font-family: var(--display); font-weight: 800; font-style: italic; font-stretch: 74%;
-  letter-spacing: -.005em; color: var(--red);
+  letter-spacing: -.005em; color: var(--ink);
 }
 .page-title { line-height: .88; }
 .section-title, .request__title, .prow__title, .handle, .kicker, .about__end { font-family: var(--display); }
@@ -537,7 +537,6 @@ body::after {
 .muted, .crumbs, .pcard__meta, .prow__meta, figcaption { color: var(--muted); }
 
 /* Linhas e bordas finas, como na referência */
-.block__head { border-top-color: var(--line); }
 .prow { border-bottom-color: var(--line); }
 .specs { border-top-color: var(--line); }
 .specs > div { border-bottom-color: var(--line); }
@@ -567,7 +566,6 @@ body::after {
 /* Abas, chips e formulários no tema */
 .tab:hover, .tab--on { color: var(--red-text); }
 .tab--on { border-bottom-color: var(--red); }
-.filters .tabs { border-bottom-color: var(--line); }
 .chip { background: transparent; border-color: var(--line); color: var(--ink); }
 .chip:hover { border-color: var(--ink); }
 .chip--on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
@@ -932,3 +930,17 @@ html.has-cursor-dot :is(input:not([type="checkbox"]):not([type="radio"]), textar
   .grid:has(> .pcard-wrap) { gap: 4px; margin-inline: calc(4px - var(--pad)); }
   .pcard__info { padding-inline: .5rem; }
 }
+
+/* nome e descrição das peças maiores */
+.pcard__name { font-size: min(1.18rem, 100cqi / 7); }
+.pcard__meta { font-size: .98rem; }
+
+/* ---------- Projetos: o card fica abaixo do menu (não corta) ----------- */
+.block--projects { --card-h: min(860px, calc(100svh - var(--header-h, 5rem) - 1.5rem)); }
+.pstack__card { top: calc(var(--header-h, 5rem) + .75rem); }
+@media (max-width: 47.5em) {
+  .block--projects { --card-h: min(720px, calc(100svh - var(--header-h, 4.5rem) - 1rem)); }
+  .pstack__card { top: calc(var(--header-h, 4.5rem) + .5rem); }
+}
+/* enquanto os cards de projeto passam, o menu fica sem fundo */
+.topbar.is-clear { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }

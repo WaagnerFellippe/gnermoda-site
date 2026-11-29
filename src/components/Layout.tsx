@@ -41,6 +41,7 @@ export function Layout() {
   // depois de rolar (fundo bege 90% com desfoque)
   const [over, setOver] = useState(false)
   const [stuck, setStuck] = useState(false)
+  const [clear, setClear] = useState(false)
   useEffect(() => {
     let frame = 0
     const check = () => {
@@ -49,6 +50,9 @@ export function Layout() {
       const h = document.querySelector<HTMLElement>('.topbar')?.offsetHeight ?? 0
       setOver(!!hero && hero.getBoundingClientRect().bottom > h)
       setStuck(window.scrollY > 2)
+      // cards de projeto passando por baixo do menu: menu sem fundo
+      const stack = document.querySelector('.pstack')?.getBoundingClientRect()
+      setClear(!!stack && stack.top < h && stack.bottom > h)
     }
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(check)
@@ -72,7 +76,7 @@ export function Layout() {
       <a className="skip" href="#conteudo">
         Pular para o conteúdo
       </a>
-      <div className={`topbar ${open ? 'is-stuck' : over ? 'is-over' : stuck ? 'is-stuck' : ''}`}>
+      <div className={`topbar ${open ? 'is-stuck' : over ? 'is-over' : clear ? 'is-clear' : stuck ? 'is-stuck' : ''}`}>
       <header className="header">
         <Link to="/" className="header__logo" aria-label={`${site.name} — início`}>
           <WritingLogo playOnLoad={pathname === '/'} />
