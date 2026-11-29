@@ -185,13 +185,14 @@ p, li, dd, figcaption { text-wrap: pretty; }
   height: max(30rem, 100svh);
   display: flex; align-items: center; background: #2b2826; color: #f3efe8;
 }
-/* zoom no Gner: da cintura para cima. A imagem tem proporção 1,8 e ele está
+/* zoom no Gner, com a cabeça na altura do menu. A imagem tem proporção 1,8 e ele está
    a 34% da largura; a cabeça fica a ~30% da altura e a cintura a ~55%. */
 .hero__bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
 .hero__bg img {
-  --z: 2.7; position: absolute; max-width: none;
+  --z: 2; position: absolute; max-width: none;
   height: calc(var(--hh) * var(--z)); width: calc(var(--hh) * var(--z) * 1.8);
-  top: calc(var(--hh) * -.63); left: calc(32% - var(--hh) * var(--z) * 1.8 * .34);
+  /* topo da cabeça (30% da altura da imagem) na altura do menu */
+  top: calc(var(--header-h, 5rem) * .35 - var(--hh) * var(--z) * .3); left: calc(30% - var(--hh) * var(--z) * 1.8 * .34);
   transform: translate3d(calc((var(--mx) - .5) * -18px), calc((var(--my) - .5) * -12px), 0);
 }
 /* preto descendo para o transparente no topo: o menu branco fica legível */
@@ -219,38 +220,41 @@ p, li, dd, figcaption { text-wrap: pretty; }
   transform: translate3d(calc((var(--mx) - .5) * 14px), calc((var(--my) - .5) * 10px), 0);
 }
 .hero__text > * { max-width: min(36rem, 46%); }
-.hero__shortcuts { display: flex; flex-direction: column; align-items: flex-end; margin-bottom: clamp(1rem, 3vh, 2rem); max-width: none; }
-.hero__shortcuts a {
-  font-family: var(--display); font-weight: 800; font-style: italic;
-  font-size: clamp(2.6rem, min(7.4vw, 11.5vh), 7.6rem); line-height: .86; letter-spacing: -.02em;
-  text-transform: uppercase; text-decoration: none; width: fit-content;
-  /* tinta vermelha sobre a chapa: os frisos da porta aparecem através das letras */
-  color: #e3361e; mix-blend-mode: hard-light;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, .25);
-  transition: transform .35s var(--ease), color .25s;
+.hero__copy { max-width: min(40rem, 48%); text-align: left; }
+.hero__kicker {
+  font-size: .8rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+  color: #f3efe8; margin-bottom: 1rem; text-shadow: 0 1px 10px rgba(0, 0, 0, .5);
 }
-.hero__shortcuts a:hover, .hero__shortcuts a:focus-visible { color: #ff5a3c; transform: translateX(-10px); }
-.hero .lead { color: #f3efe8; opacity: 1; margin-bottom: 1.2rem; font-size: clamp(.95rem, 1.2vw, 1.1rem); text-shadow: 0 1px 12px rgba(0, 0, 0, .5); }
-.hero .btn { color: #fff; border-color: #fff; }
-.hero .btn:hover { background: var(--red-fill); border-color: var(--red-fill); }
+/* frase de impacto "pintada" na porta: os frisos aparecem através das letras */
+.hero__title {
+  font-family: var(--display); font-weight: 800; font-style: italic; text-transform: uppercase;
+  font-size: clamp(2.8rem, min(6.4vw, 10.5vh), 7rem); line-height: .88; letter-spacing: -.02em;
+  color: #e3361e; mix-blend-mode: hard-light; text-shadow: 0 1px 0 rgba(0, 0, 0, .25);
+  margin-bottom: clamp(1rem, 2.6vh, 1.6rem);
+}
+.hero .lead { color: #f3efe8; opacity: 1; margin-bottom: 1.5rem; font-size: clamp(.98rem, 1.15vw, 1.12rem); line-height: 1.55; text-shadow: 0 1px 12px rgba(0, 0, 0, .55); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+/* principal: vermelho cheio */
+.hero .btn--primary { background: var(--red-fill); border-color: var(--red-fill); color: #fff; }
+.hero .btn--primary:hover { background: #fff; border-color: #fff; color: #0c0a09; }
+/* fantasma: só o contorno */
+.hero .btn--ghost { background: transparent; border-color: rgba(255, 255, 255, .8); color: #fff; }
+.hero .btn--ghost:hover { background: rgba(255, 255, 255, .12); border-color: #fff; color: #fff; }
 /* estrela branca no canto inferior esquerdo, vazando para fora da hero */
 .hero .star--hero-low {
   z-index: 3; fill: #fff; filter: none; mix-blend-mode: normal;
   width: clamp(200px, 24vw, 420px); left: -5%; bottom: -14%; top: auto; right: auto; transform: rotate(-12deg);
 }
 @media (max-width: 50em) {
-  /* celular: atalhos pintados na porta acima da cabeça; texto e botão embaixo */
+  /* celular: o Gner em cima, o texto embaixo sobre o escuro */
   .hero { align-items: stretch; }
-  .hero__bg img { --z: 2.4; top: calc(var(--hh) * -.34); left: calc(50% - var(--hh) * var(--z) * 1.8 * .34); }
-  .hero::after { background:
-    linear-gradient(to bottom, rgba(10, 8, 7, .35), transparent 30%),
-    linear-gradient(to bottom, transparent 58%, rgba(10, 8, 7, .7) 78%, rgba(10, 8, 7, .9) 100%); }
-  .hero__text { align-items: flex-start; text-align: left; justify-content: space-between; padding-top: calc(var(--header-h, 4.5rem) + .6rem); padding-bottom: 1.4rem; }
-  .hero__shortcuts { margin-bottom: 0; }
-  .hero .lead { margin-top: auto; }
-  .hero__text > * { max-width: 100%; }
-  .hero__shortcuts { align-items: flex-start; }
-  .hero__shortcuts a { font-size: min(clamp(2rem, 10.5vw, 3.2rem), 6.2svh); }
+  .hero__bg img { left: calc(50% - var(--hh) * var(--z) * 1.8 * .34); }
+  .hero::after { background: linear-gradient(to bottom, transparent 42%, rgba(10, 8, 7, .72) 66%, rgba(10, 8, 7, .92) 100%); }
+  .hero__text { justify-content: flex-end; align-items: stretch; padding-bottom: 1.4rem; }
+  .hero__copy { max-width: 100%; }
+  /* no celular o título cai sobre o casaco vermelho: em branco para não sumir */
+  .hero__title { font-size: min(clamp(2.3rem, 11vw, 3.4rem), 7svh); color: #fff; mix-blend-mode: normal; text-shadow: 0 2px 18px rgba(0, 0, 0, .45); }
+  .hero .lead { font-size: .95rem; margin-bottom: 1.1rem; }
   .hero .star--hero-low { z-index: 1; width: 42vw; left: -12%; bottom: -10%; }
 }
 @media (prefers-reduced-motion: reduce) { .hero__bg, .hero__text { transform: none; } }

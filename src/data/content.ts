@@ -1,6 +1,11 @@
 // Textos fixos do site — conforme o documento TX_SITE_GNERMODA (não editar o sentido).
 
 export const home = {
+  // hero da home
+  heroKicker: 'Gner · stylist e direção de estilo',
+  heroTitulo: 'Vestir é contar uma história.',
+  heroTexto:
+    'Construo a imagem de artistas em clipes, capas, editoriais e desfiles, da pesquisa de referências à última peça no set. E mantenho um acervo próprio, com peças disponíveis para locação em produções.',
   apresentacao:
     'GNER.MODA é um acervo de moda, pesquisa e criação. Reúne direção de estilo, projetos autorais, referências e um acervo de peças para produções, editoriais e experimentações visuais.',
   sobreResumo:

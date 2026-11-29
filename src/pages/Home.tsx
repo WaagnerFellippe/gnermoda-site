@@ -4,18 +4,11 @@ import { contato, fotos, home } from '../data/content'
 import { instagramUrl, useContacts, useReferences } from '../lib/siteData'
 import { listPieces, listPublishedProjects } from '../lib/api'
 import { CATEGORIES, waGeneral } from '../lib/format'
-import { site } from '../config/site'
 import { PieceCard } from '../components/PieceCard'
 import { ProjectStack } from '../components/ProjectStack'
 import { HeroScene } from '../components/HeroScene'
-import { ButtonLink, Img, Star, TextLink, WhatsIcon, staticImg, useAsync, useMeta } from '../components/ui'
+import { Arrow, ButtonLink, Img, Star, TextLink, WhatsIcon, staticImg, useAsync, useMeta } from '../components/ui'
 
-const ATALHOS = [
-  { to: '/sobre-mim', label: 'Sobre mim' },
-  { to: '/acervo', label: 'Acervo' },
-  { to: '/projetos', label: 'Projetos' },
-  { to: '/referencias', label: 'Referências' },
-]
 
 export default function Home() {
   const contacts = useContacts()
@@ -40,16 +33,19 @@ export default function Home() {
   return (
     <div className="page page--home">
       <HeroScene alt={fotos.hero.alt}>
-          <h1 className="sr-only">{site.name} — acervo de moda, pesquisa e criação</h1>
-          <nav className="hero__shortcuts" aria-label="Atalhos">
-            {ATALHOS.map((a) => (
-              <Link key={a.to} to={a.to}>
-                {a.label}
-              </Link>
-            ))}
-          </nav>
-          <p className="lead">{home.apresentacao}</p>
-          <ButtonLink to="/acervo">Conheça o acervo</ButtonLink>
+        <div className="hero__copy">
+          <p className="hero__kicker">{home.heroKicker}</p>
+          <h1 className="hero__title">{home.heroTitulo}</h1>
+          <p className="lead">{home.heroTexto}</p>
+          <div className="hero__actions">
+            <Link className="btn btn--primary" to="/acervo">
+              <span>Conheça o acervo</span> <Arrow />
+            </Link>
+            <Link className="btn btn--ghost" to="/sobre-mim">
+              <span>Sobre mim</span> <Arrow />
+            </Link>
+          </div>
+        </div>
       </HeroScene>
 
       <section className="block" aria-labelledby="h-acervo">
