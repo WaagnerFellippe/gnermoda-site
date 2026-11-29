@@ -2,15 +2,6 @@
    GNER.MODA — estilos do site público
    Paleta: branco, preto e um único vermelho. Sem gradientes.
    ===================================================================== */
-@font-face {
-  font-family: 'Montserrat Variable'; font-style: normal; font-weight: 100 900; font-display: swap;
-  src: url('/fonts/montserrat-normal.woff') format('woff');
-}
-@font-face {
-  font-family: 'Montserrat Variable'; font-style: italic; font-weight: 100 900; font-display: swap;
-  src: url('/fonts/montserrat-italic.woff') format('woff');
-}
-
 /* ---------- Temas -------------------------------------------------------
    --paper = fundo · --ink = texto · --card = fundo das fotos de peças
    Escuro é o padrão (referência 2); claro mantém a mesma linguagem.     */
@@ -34,8 +25,8 @@
   --glow-3: rgba(255, 110, 40, .16);
   --vignette: rgba(0, 0, 0, .62);
   --shadow: 0 30px 60px -20px rgba(0, 0, 0, .7);
-  --display: 'Archivo Variable', 'Arial Narrow', Arial, sans-serif;
-  --text: 'Montserrat Variable', 'Gotham', 'Helvetica Neue', Arial, sans-serif;
+  --display: 'Geist Variable', 'Helvetica Neue', Arial, sans-serif;
+  --text: 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
   --pad: clamp(1.25rem, 4vw, 3.5rem);
   --max: 1600px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -681,17 +672,16 @@ body::after {
 }
 
 /* =====================================================================
-   PROJETOS DA HOME — cards 16:9 empilhados no scroll
-   Largura: a tela toda, até 1600px (centralizado). A foto aparece inteira
-   à direita (fotos verticais não são cortadas) e uma cópia desfocada
-   dela preenche o fundo.
+   PROJETOS DA HOME — cards grandes empilhados no scroll
+   Largura: a tela toda (com 20px de respiro nas laterais), até 1600px.
+   Altura: 88% da tela, então o card sempre aparece inteiro. A foto aparece
+   inteira à direita (fotos verticais não são cortadas) e uma cópia
+   desfocada dela preenche o fundo. Cantos arredondados como na referência.
    ===================================================================== */
-/* o card cabe sempre inteiro na tela: se a altura da janela não comporta o 16:9
-   na largura toda, ele estreita (mantendo a proporção) e fica centralizado */
 .block--projects {
-  --card-gap: 1.5rem;
-  --card-w: min(100vw, var(--max), (100svh - var(--card-gap) * 2) * 16 / 9);
-  --card-h: calc(var(--card-w) * 9 / 16);
+  --card-inset: 20px; --card-radius: 48px;
+  --card-w: min(100vw - var(--card-inset) * 2, var(--max));
+  --card-h: min(88svh, 860px);
 }
 .pstack {
   list-style: none; padding: 0; margin: 0;
@@ -699,8 +689,8 @@ body::after {
   margin-inline: calc(50% - var(--card-w) / 2); width: var(--card-w);
 }
 .pstack__card {
-  position: sticky; top: max(0px, calc((100svh - var(--card-h)) / 2));
-  aspect-ratio: 16 / 9; overflow: hidden;
+  position: sticky; top: calc((100svh - var(--card-h)) / 2);
+  height: var(--card-h); min-height: 26rem; overflow: hidden; border-radius: var(--card-radius);
   background: #0c0a09; color: #f3efe8;
   /* o card coberto recua e escurece enquanto o próximo sobe */
   transform: scale(calc(1 - var(--covered, 0) * .06));
@@ -738,7 +728,7 @@ body::after {
 .pstack__link { color: inherit; text-decoration: none; }
 /* o card inteiro é clicável */
 .pstack__link::after { content: ''; position: absolute; inset: 0; z-index: 2; }
-.pstack__card:has(.pstack__link:focus-visible) { outline: 3px solid #fff; outline-offset: -6px; }
+.pstack__card:has(.pstack__link:focus-visible) { outline: 3px solid #fff; outline-offset: -8px; }
 .pstack__link:focus-visible { outline: none; }
 .pstack__desc { max-width: 34rem; font-size: clamp(.95rem, 1.2vw, 1.1rem); line-height: 1.5; color: #f3efe8; margin-bottom: 1.4rem; }
 .pstack__cta {
@@ -749,9 +739,8 @@ body::after {
 .pstack__card:hover .pstack__cta { background: #fff; color: #0c0a09; }
 .pstack__end { display: flex; justify-content: center; padding-top: clamp(2.5rem, 6vw, 4rem); position: relative; z-index: 1; }
 @media (max-width: 47.5em) {
-  /* celular: card em pé, 9:16, com o texto por cima da foto */
-  .block--projects { --card-gap: 1rem; --card-w: min(100vw, (100svh - var(--card-gap) * 2) * 9 / 16); --card-h: calc(var(--card-w) * 16 / 9); }
-  .pstack__card { aspect-ratio: 9 / 16; }
+  /* celular: card em pé, com o texto por cima da foto */
+  .block--projects { --card-inset: 12px; --card-radius: 28px; --card-h: min(80svh, 720px); }
   .pstack__card + .pstack__card { margin-top: 6svh; }
   .pstack__img { object-position: 50% 30%; transform-origin: 50% 30%; }
   .pstack__shade { background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, .6) 70%, rgba(0, 0, 0, .94) 100%); }
@@ -761,4 +750,20 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   .pstack__card { transform: none; filter: none; }
   .pstack__img { transition: none; }
+}
+
+/* ---------- Cursor: esfera vermelha que segue o mouse ----------------- */
+.cursor-dot {
+  position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none;
+  width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--red) 55%, #fff) 0%, var(--red) 45%, var(--red-deep) 100%);
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, .35);
+  opacity: 0; transition: opacity .25s, width .2s var(--ease), height .2s var(--ease), margin .2s var(--ease), background .2s, border-color .2s;
+}
+.cursor-dot.is-on { opacity: 1; }
+/* sobre links e botões a esfera vira um anel vazado, para não cobrir o texto */
+.cursor-dot { border: 1.5px solid transparent; }
+.cursor-dot.is-link {
+  width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  background: transparent; box-shadow: none; border-color: var(--red);
 }

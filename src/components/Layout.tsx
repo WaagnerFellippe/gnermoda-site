@@ -6,6 +6,7 @@ import { waGeneral } from '../lib/format'
 import { Logo } from './ui'
 import { ThemeToggle } from './ThemeToggle'
 import { BagLink } from './Bag'
+import { CursorDot } from './CursorDot'
 
 const NAV = [
   { to: '/', label: 'Home', end: true },
@@ -26,6 +27,7 @@ export function Layout() {
 
   return (
     <>
+      <CursorDot />
       <a className="skip" href="#conteudo">
         Pular para o conteúdo
       </a>
