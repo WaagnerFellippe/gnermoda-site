@@ -26,6 +26,17 @@ export function Layout() {
     window.scrollTo(0, 0)
   }, [pathname])
 
+  // altura do cabeçalho em --header-h: a hero da home ocupa exatamente o resto da tela
+  useEffect(() => {
+    const header = document.querySelector<HTMLElement>('.header')
+    if (!header) return
+    const set = () => document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`)
+    set()
+    const ro = new ResizeObserver(set)
+    ro.observe(header)
+    return () => ro.disconnect()
+  }, [])
+
   return (
     <>
       <CursorDot />

@@ -22,10 +22,11 @@ function splitStrokes(d: string) {
 
 let playedOnHome = false
 
+/** escreve só na primeira vez que a home aparece (sem animação no hover) */
 export function WritingLogo({ playOnLoad = false }: { playOnLoad?: boolean }) {
   const strokes = useMemo(() => splitStrokes(LOGO_PATH), [])
   const svg = useRef<SVGSVGElement>(null)
-  const [run, setRun] = useState(0) // cada número é uma "escrita"; 0 = parada
+  const [run, setRun] = useState(0) // 1 = escrevendo; 0 = parada
   const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   // comprimento de cada traço, para o efeito de desenhar
@@ -42,20 +43,15 @@ export function WritingLogo({ playOnLoad = false }: { playOnLoad?: boolean }) {
     setRun(1)
   }, [playOnLoad, reduce])
 
-  const replay = () => {
-    if (!reduce) setRun((n) => n + 1)
-  }
-
   return (
     <svg
       ref={svg}
       className={`logo wlogo${run ? ' is-writing' : ''}`}
-      key={run /* recomeça a animação a cada hover */}
+      key={run}
       viewBox={LOGO_VIEWBOX}
       role="img"
       aria-label={site.name}
       focusable="false"
-      onMouseEnter={replay}
       style={{ ['--dur' as string]: `${DURATION}s` }}
     >
       <defs>

@@ -7,6 +7,7 @@ import { CATEGORIES, waGeneral } from '../lib/format'
 import { site } from '../config/site'
 import { PieceCard } from '../components/PieceCard'
 import { ProjectStack } from '../components/ProjectStack'
+import { HeroScene } from '../components/HeroScene'
 import { ButtonLink, Img, Star, TextLink, WhatsIcon, staticImg, useAsync, useMeta } from '../components/ui'
 
 const ATALHOS = [
@@ -38,13 +39,7 @@ export default function Home() {
 
   return (
     <div className="page page--home">
-      <section className="hero">
-        <Star className="star--hero" />
-        <Star className="star--hero-low" />
-        <div className="hero__media">
-          <Img image={staticImg(fotos.hero.src, fotos.hero.w, fotos.hero.h, fotos.hero.alt)} sizes="(max-width: 800px) 100vw, 45vw" eager className="bw" />
-        </div>
-        <div className="hero__text">
+      <HeroScene alt={fotos.hero.alt}>
           <h1 className="sr-only">{site.name} — acervo de moda, pesquisa e criação</h1>
           <nav className="hero__shortcuts" aria-label="Atalhos">
             {ATALHOS.map((a) => (
@@ -55,8 +50,7 @@ export default function Home() {
           </nav>
           <p className="lead">{home.apresentacao}</p>
           <ButtonLink to="/acervo">Conheça o acervo</ButtonLink>
-        </div>
-      </section>
+      </HeroScene>
 
       <section className="block" aria-labelledby="h-acervo">
         <div className="block__head">
