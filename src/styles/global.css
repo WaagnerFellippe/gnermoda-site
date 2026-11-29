@@ -195,12 +195,6 @@ p, li, dd, figcaption { text-wrap: pretty; }
   top: calc(var(--header-h, 5rem) * .35 - var(--hh) * var(--z) * .3); left: calc(30% - var(--hh) * var(--z) * 1.8 * .34);
   transform: translate3d(calc((var(--mx) - .5) * -18px), calc((var(--my) - .5) * -12px), 0);
 }
-/* preto descendo para o transparente no topo: o menu branco fica legível */
-.hero::before {
-  content: ''; position: absolute; inset: 0 0 auto 0; z-index: 1; pointer-events: none;
-  height: calc(var(--header-h, 5rem) * 2.6);
-  background: linear-gradient(to bottom, rgba(0, 0, 0, .72), rgba(0, 0, 0, .35) 45%, transparent);
-}
 /* escurece um pouco a porta do lado do texto para a leitura */
 .hero::after {
   content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
@@ -922,3 +916,6 @@ html.has-cursor-dot :is(input:not([type="checkbox"]):not([type="radio"]), textar
 .footer :focus-visible { outline-color: #0c0a09; }
 .cursor-dot.is-on-red { background: rgba(12, 10, 9, .55); }
 .cursor-dot.is-on-red.is-link { background: rgba(12, 10, 9, .12); border-color: rgba(12, 10, 9, .75); }
+/* sem faixa escura atrás do menu: uma sombra leve no texto garante a leitura sobre a porta */
+.topbar.is-over .nav__link, .topbar.is-over .bag-link, .topbar.is-over .menu-btn { text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+.topbar.is-over .header__logo { filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .5)); }
