@@ -192,7 +192,9 @@ p, li, dd, figcaption { text-wrap: pretty; }
   --z: 2; position: absolute; max-width: none;
   height: calc(var(--hh) * var(--z)); width: calc(var(--hh) * var(--z) * 1.8);
   /* topo da cabeça (30% da altura da imagem) na altura do menu */
-  top: calc(var(--header-h, 5rem) * .35 - var(--hh) * var(--z) * .3); left: calc(30% - var(--hh) * var(--z) * 1.8 * .34);
+  top: calc(var(--header-h, 5rem) * .35 - var(--hh) * var(--z) * .3);
+  /* o Gner fica a 30% da coluna de conteúdo (até 1600px), alinhado com o menu e o texto */
+  left: calc(max(0px, (100vw - var(--max)) / 2) + min(100vw, var(--max)) * .3 - var(--hh) * var(--z) * 1.8 * .34);
   transform: translate3d(calc((var(--mx) - .5) * -18px), calc((var(--my) - .5) * -12px), 0);
 }
 /* escurece um pouco a porta do lado do texto para a leitura */
@@ -944,3 +946,18 @@ html.has-cursor-dot :is(input:not([type="checkbox"]):not([type="radio"]), textar
 }
 /* enquanto os cards de projeto passam, o menu fica sem fundo */
 .topbar.is-clear { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* nome da peça sem negrito: mais elegante */
+.pcard__name { font-weight: 400; letter-spacing: .005em; }
+
+/* botões do topo com o mesmo peso: mesma altura, borda, forma e texto */
+.bag-link, .menu-btn {
+  min-height: 2.4rem; border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 999px;
+  font-size: .78rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ink);
+}
+.menu-btn { padding: .35rem .95rem; background: transparent; }
+@media (max-width: 56.25em) { .menu-btn { display: inline-flex; align-items: center; } }
+.topbar.is-over .bag-link, .topbar.is-over .menu-btn { border-color: rgba(255, 255, 255, .55); color: #fff; }
+
+/* telas ultra wide: mais zoom para a foto cobrir a largura toda */
+@media (min-aspect-ratio: 13/5) { .hero__bg img { --z: 2.6; } }
