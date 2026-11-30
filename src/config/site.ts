@@ -11,7 +11,7 @@ export const site = {
   whatsapp: '5511941453472',
   whatsappLabel: '(11) 94145-3472',
   description:
-    'GNER.MODA é um acervo de moda, pesquisa e criação. Reúne direção de estilo, projetos autorais, referências e um acervo de peças para produções, editoriais e experimentações visuais.',
+    'Gner é stylist e diretor de estilo: constrói a imagem de artistas em clipes, capas, editoriais e desfiles. Acervo próprio de peças para locação em produções.',
 }
 
 // Chaves públicas do Supabase (podem ficar no site; a segurança está nas regras do banco).

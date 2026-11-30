@@ -8,7 +8,8 @@ import { PieceCard } from '../components/PieceCard'
 import { ProjectStack } from '../components/ProjectStack'
 import { HeroScene } from '../components/HeroScene'
 import { InstagramFeed } from '../components/InstagramFeed'
-import { Arrow, ButtonLink, Img, Star, TextLink, WhatsIcon, staticImg, useAsync, useMeta } from '../components/ui'
+import { ButtonLink, Img, SectionHead, Star, TextLink, WhatsButton, staticImg, useAsync, useMeta } from '../components/ui'
+import { ExternalArrow } from '../components/icons'
 
 
 export default function Home() {
@@ -36,24 +37,24 @@ export default function Home() {
       <HeroScene alt={fotos.hero.alt}>
         <div className="hero__copy">
           <p className="hero__kicker">{home.heroKicker}</p>
-          <h1 className="hero__title">{home.heroTitulo}</h1>
+          <h1 className="hero__title">
+            {/* trechos entre *asteriscos* ficam em branco (Vestir, história) */}
+            {home.heroTitulo.split(/(\*[^*]+\*)/g).map((t, i) =>
+              t.startsWith('*') ? <span key={i} className="hero__title-em">{t.slice(1, -1)}</span> : t,
+            )}
+          </h1>
           <p className="lead">{home.heroTexto}</p>
           <div className="hero__actions">
-            <Link className="btn btn--primary" to="/acervo">
-              <span>Conheça o acervo</span> <Arrow />
-            </Link>
-            <Link className="btn btn--ghost" to="/sobre-mim">
-              <span>Sobre mim</span> <Arrow />
-            </Link>
+            <ButtonLink to="/acervo" variant="primary">Conheça o acervo</ButtonLink>
+            <ButtonLink to="/sobre-mim" variant="ghost">Sobre mim</ButtonLink>
           </div>
         </div>
       </HeroScene>
 
       <section className="block" aria-labelledby="h-acervo">
-        <div className="block__head">
-          <h2 id="h-acervo" className="block__title">Acervo</h2>
+        <SectionHead id="h-acervo" title="Acervo">
           <TextLink to="/acervo">Ver peças</TextLink>
-        </div>
+        </SectionHead>
         <div className="tabs">
           {CATEGORIES.map((c) => (
             <Link key={c.value} className="tab" to={`/acervo?cat=${c.value}`}>
@@ -70,9 +71,7 @@ export default function Home() {
       </section>
 
       <section className="block block--projects" aria-labelledby="h-projetos">
-        <div className="block__head">
-          <h2 id="h-projetos" className="block__title">Projetos</h2>
-        </div>
+        <SectionHead id="h-projetos" title="Projetos" />
         {projs.length > 0 && <ProjectStack projects={projs} />}
         {!projects.loading && projs.length === 0 && <p className="muted">Novos projetos em breve.</p>}
         {projs.length > 0 && (
@@ -84,10 +83,9 @@ export default function Home() {
 
       <section className="block block--split" aria-labelledby="h-sobre">
         <div>
-          <div className="block__head">
-            <h2 id="h-sobre" className="block__title">Sobre mim</h2>
+          <SectionHead id="h-sobre" title="Sobre mim">
             <TextLink to="/sobre-mim">Ler sobre Gner</TextLink>
-          </div>
+          </SectionHead>
           <p className="lead">{home.sobreResumo}</p>
           <ButtonLink to="/sobre-mim">Conheça a história</ButtonLink>
         </div>
@@ -97,10 +95,9 @@ export default function Home() {
       </section>
 
       <section className="block" aria-labelledby="h-ref">
-        <div className="block__head">
-          <h2 id="h-ref" className="block__title">Referências</h2>
+        <SectionHead id="h-ref" title="Referências">
           <TextLink to="/referencias">Ver referências</TextLink>
-        </div>
+        </SectionHead>
         <RefGrid carousel />
       </section>
 
@@ -108,10 +105,9 @@ export default function Home() {
 
       <section className="block block--contact" aria-labelledby="h-contato">
         <Star className="star--contact" />
-        <div className="block__head">
-          <h2 id="h-contato" className="block__title">Contato</h2>
+        <SectionHead id="h-contato" title="Contato">
           <TextLink to="/contato">Falar com o Gner</TextLink>
-        </div>
+        </SectionHead>
         <p className="lead">{contato.abertura}</p>
         <p className="handle">
           <a href={instagramUrl(contacts.instagram)} target="_blank" rel="noopener noreferrer">
@@ -120,9 +116,7 @@ export default function Home() {
         </p>
         <div className="btn-row">
           <ButtonLink to="/contato">Contato</ButtonLink>
-          <a className="btn btn--solid" href={waGeneral()} target="_blank" rel="noopener noreferrer">
-            <WhatsIcon /> <span>WhatsApp</span>
-          </a>
+          <WhatsButton href={waGeneral()}>WhatsApp</WhatsButton>
         </div>
       </section>
     </div>
@@ -147,8 +141,8 @@ export function RefGrid({ carousel = false }: { carousel?: boolean }) {
             )}
             {r.url && (
               <span className="ref__cta" aria-hidden="true">
-                <span className="ref__cta-long">{/instagram\.com/i.test(r.url) ? 'Ver no Instagram' : 'Ver perfil'} ↗</span>
-                <span className="ref__cta-short">{/instagram\.com/i.test(r.url) ? 'Instagram' : 'Perfil'} ↗</span>
+                <span className="ref__cta-long">{/instagram\.com/i.test(r.url) ? 'Ver no Instagram' : 'Ver perfil'} <ExternalArrow /></span>
+                <span className="ref__cta-short">{/instagram\.com/i.test(r.url) ? 'Instagram' : 'Perfil'} <ExternalArrow /></span>
               </span>
             )}
           </div>
@@ -157,7 +151,7 @@ export function RefGrid({ carousel = false }: { carousel?: boolean }) {
           <>
             <span className="ref__handle">
               {r.handle}
-              {r.url && <span className="ref__arrow" aria-hidden="true">{'\u2060'}↗</span>}
+              {r.url && <span className="ref__arrow" aria-hidden="true">{'\u2060'}<ExternalArrow /></span>}
             </span>
             {r.caption && <span className="ref__caption">{r.caption}</span>}
           </>

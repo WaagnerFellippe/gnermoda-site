@@ -1,8 +1,8 @@
-import { Link } from 'react-router-dom'
 import { contato, fotos, referenciasAbertura, sobreMim } from '../data/content'
 import { waGeneral } from '../lib/format'
 import { instagramUrl, useContacts } from '../lib/siteData'
-import { ButtonLink, Img, Rich, Star, WhatsIcon, staticImg, useMeta } from '../components/ui'
+import { ButtonLink, Img, PageHead, Rich, Star, TextLink, WhatsButton, staticImg, useMeta } from '../components/ui'
+import { EnvelopeIcon } from '../components/icons'
 import { RefGrid } from './Home'
 
 export function SobreMim() {
@@ -10,10 +10,9 @@ export function SobreMim() {
   return (
     <div className="page about">
       <Star className="star--about" />
-      <header className="page-head">
-        <h1 className="page-title">{sobreMim.titulo}</h1>
+      <PageHead title={sobreMim.titulo} star={false}>
         <p className="kicker">{sobreMim.subtitulo}</p>
-      </header>
+      </PageHead>
       <div className="about__grid">
         <div className="about__text">
           {sobreMim.paragrafos.map((p, i) => (
@@ -39,11 +38,7 @@ export function Referencias() {
   useMeta('Referências', referenciasAbertura)
   return (
     <div className="page">
-      <Star className="star--corner" />
-      <header className="page-head">
-        <h1 className="page-title">Referências</h1>
-        <p className="lead">{referenciasAbertura}</p>
-      </header>
+      <PageHead title="Referências" lead={referenciasAbertura} />
       <RefGrid />
     </div>
   )
@@ -54,11 +49,7 @@ export function Contato() {
   const c = useContacts()
   return (
     <div className="page contact">
-      <Star className="star--corner" />
-      <header className="page-head">
-        <h1 className="page-title">Contato</h1>
-        <p className="lead">{contato.abertura}</p>
-      </header>
+      <PageHead title="Contato" lead={contato.abertura} />
       <p className="handle handle--big">
         <a href={instagramUrl(c.instagram)} target="_blank" rel="noopener noreferrer">
           @{c.instagram}
@@ -66,11 +57,9 @@ export function Contato() {
       </p>
       <div className="btn-row">
         <a className="btn" href={`mailto:${c.email}`}>
-          <span>Enviar e-mail ({c.email})</span>
+          <EnvelopeIcon /> <span>Enviar e-mail ({c.email})</span>
         </a>
-        <a className="btn btn--solid" href={waGeneral()} target="_blank" rel="noopener noreferrer">
-          <WhatsIcon /> <span>WhatsApp</span>
-        </a>
+        <WhatsButton href={waGeneral()}>WhatsApp</WhatsButton>
       </div>
     </div>
   )
@@ -80,15 +69,10 @@ export default function NotFoundPage() {
   useMeta('Página não encontrada')
   return (
     <div className="page">
-      <header className="page-head">
-        <h1 className="page-title">404</h1>
-        <p className="lead">Esta página não existe ou não está publicada.</p>
-      </header>
+      <PageHead title="404" lead="Esta página não existe ou não está publicada." star={false} />
       <div className="btn-row">
         <ButtonLink to="/acervo">Ver o acervo</ButtonLink>
-        <Link className="tlink" to="/">
-          Voltar ao início
-        </Link>
+        <TextLink to="/">Voltar ao início</TextLink>
       </div>
     </div>
   )

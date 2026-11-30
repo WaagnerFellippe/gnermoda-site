@@ -3,7 +3,7 @@
 export const home = {
   // hero da home
   heroKicker: 'Gner · stylist e direção de estilo',
-  heroTitulo: 'Vestir é contar uma história.',
+  heroTitulo: '*Vestir* é contar uma *história.*', // *trecho* = em branco
   heroTexto:
     'Construo a imagem de artistas em clipes, capas, editoriais e desfiles, da pesquisa de referências à última peça no set. E mantenho um acervo próprio, com peças disponíveis para locação em produções.',
   apresentacao:

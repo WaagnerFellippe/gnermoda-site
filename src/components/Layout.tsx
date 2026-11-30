@@ -9,13 +9,14 @@ import { BagLink } from './Bag'
 import { CursorDot } from './CursorDot'
 import { WritingLogo } from './WritingLogo'
 
-const NAV = [
-  { to: '/', label: 'Home', end: true },
+// Menu: só páginas (a logo leva ao início)
+const NAV: { to: string; label: string; end?: boolean }[] = [
   { to: '/acervo', label: 'Acervo' },
   { to: '/looks', label: 'Looks' },
   { to: '/projetos', label: 'Projetos' },
   { to: '/sobre-mim', label: 'Sobre mim' },
   { to: '/referencias', label: 'Referências' },
+  { to: '/contato', label: 'Contato' },
 ]
 
 export function Layout() {
@@ -23,7 +24,8 @@ export function Layout() {
   const { pathname } = useLocation()
   useEffect(() => {
     setOpen(false)
-    window.scrollTo(0, 0)
+    // toda página começa do topo, na hora (sem animação de rolagem)
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [pathname])
 
   // altura do cabeçalho em --header-h (a hero da home fica por baixo dele)
@@ -95,7 +97,7 @@ export function Layout() {
         <nav id="menu" className={`nav${open ? ' nav--open' : ''}`} aria-label="Principal">
           {NAV.map((n) => (
             <NavLink key={n.to} to={n.to} end={n.end} className="nav__link">
-              {n.label}
+              <span className="nav__label">{n.label}</span>
             </NavLink>
           ))}
         </nav>
@@ -126,9 +128,6 @@ function Footer() {
                   <Link to={n.to}>{n.label}</Link>
                 </li>
               ))}
-              <li>
-                <Link to="/contato">Contato</Link>
-              </li>
             </ul>
           </div>
           <div className="footer__col">

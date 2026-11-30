@@ -47,16 +47,20 @@ export function HeroScene({ alt, children }: { alt: string; children: ReactNode 
   return (
     <section className="hero" ref={scene}>
       <div className="hero__bg">
-        <img
-          src="/static/gner/hero-wide.webp"
-          srcSet="/static/gner/hero-wide-sm.webp 2200w, /static/gner/hero-wide.webp 3600w"
-          sizes="(max-width: 800px) 432vh, 486vh"
-          width={3600}
-          height={2000}
-          alt={alt}
-          fetchPriority="high"
-          decoding="async"
-        />
+        {/* AVIF (~5x menor) para quem suporta; WebP para os demais */}
+        <picture>
+          <source type="image/avif" srcSet="/static/gner/hero-wide-sm.avif 2200w, /static/gner/hero-wide.avif 3600w" sizes="360vh" />
+          <img
+            src="/static/gner/hero-wide.webp"
+            srcSet="/static/gner/hero-wide-sm.webp 2200w, /static/gner/hero-wide.webp 3600w"
+            sizes="360vh"
+            width={3600}
+            height={2000}
+            alt={alt}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
       </div>
       <Star className="star--hero-low" />
       <div className="hero__light" aria-hidden="true" />

@@ -5,7 +5,8 @@ import { getPiece, listPublishedLooks } from '../lib/api'
 import { imageUrl } from '../lib/supabase'
 import { STATUS, byPosition, categoryLabel, lookUrl, projectUrl, sizeLabel, waPiece } from '../lib/format'
 import type { Piece } from '../lib/types'
-import { Arrow, Img, LoadError, StatusBadge, WhatsIcon, useAsync, useMeta } from '../components/ui'
+import { Img, LoadError, StatusBadge, WhatsButton, WhatsIcon, useAsync, useMeta } from '../components/ui'
+import { DownloadIcon, ExternalArrow } from '../components/icons'
 import { AddToBag } from '../components/Bag'
 import NotFound from './NotFound'
 
@@ -63,7 +64,7 @@ function PieceView({ piece }: { piece: Piece }) {
           )}
           {img && (
             <a className="tlink" href={imageUrl(img.path)} download target="_blank" rel="noopener">
-              Baixar imagem <Arrow />
+              Baixar imagem <DownloadIcon />
             </a>
           )}
         </div>
@@ -135,9 +136,7 @@ function RequestBox({ piece, available }: { piece: Piece; available: boolean }) 
         <h2 id="req-title" className="request__title">Peça indisponível no momento</h2>
         <p className="muted">Ela continua no acervo. Peça para ser avisado quando voltar — sem data prometida.</p>
         <div className="btn-row">
-          <a className="btn btn--solid" href={waPiece(piece)} target="_blank" rel="noopener noreferrer">
-            <WhatsIcon /> <span>Avisar quando voltar</span>
-          </a>
+          <WhatsButton href={waPiece(piece)}>Avisar quando voltar</WhatsButton>
         </div>
       </section>
     )
@@ -169,7 +168,7 @@ function RequestBox({ piece, available }: { piece: Piece; available: boolean }) 
             <WhatsIcon /> <span>Enviar pedido</span>
           </button>
           <a className="btn" href={waPiece(piece)} target="_blank" rel="noopener noreferrer">
-            <span>Ver disponibilidade</span> <Arrow />
+            <span>Ver disponibilidade</span> <ExternalArrow />
           </a>
         </div>
         <p className="form__hint">O pedido abre no WhatsApp com a peça, o código e o tamanho já preenchidos.</p>

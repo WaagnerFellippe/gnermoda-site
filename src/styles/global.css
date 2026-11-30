@@ -20,10 +20,12 @@
   --line: rgba(243, 239, 232, .16);
   --muted: #a39b91;
   --texture: url('/textures/papel-escuro.webp');
-  --glow-1: rgba(232, 70, 28, .42);
-  --glow-2: rgba(214, 48, 18, .30);
-  --glow-3: rgba(255, 110, 40, .16);
-  --vignette: rgba(0, 0, 0, .62);
+  /* escuro: fundo bem mais escuro, só o suficiente para ver a textura */
+  --glow-1: rgba(232, 70, 28, .13);
+  --glow-2: rgba(214, 48, 18, .09);
+  --glow-3: rgba(255, 110, 40, .04);
+  --vignette: rgba(0, 0, 0, .7);
+  --bg-dim: rgba(3, 2, 2, .62);
   --shadow: 0 30px 60px -20px rgba(0, 0, 0, .7);
   --display: 'Geist Variable', 'Helvetica Neue', Arial, sans-serif;
   --text: 'Inter Variable', 'Helvetica Neue', Arial, sans-serif;
@@ -45,6 +47,7 @@
   --line: rgba(18, 16, 14, .18);
   --muted: #5e574f;
   --texture: url('/textures/papel-claro.webp');
+  --bg-dim: transparent;
   --glow-1: rgba(232, 80, 30, .26);
   --glow-2: rgba(214, 60, 20, .16);
   --glow-3: rgba(255, 130, 60, .14);
@@ -53,7 +56,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; }
 /* Elementos decorativos (estrelas) podem sangrar até a borda da tela, mas
    nunca criam rolagem lateral — inclusive no celular, ao arrastar. */
 html, body { overflow-x: clip; }
@@ -484,6 +487,7 @@ body { position: relative; min-height: 100vh; background: transparent; transitio
 body::before {
   content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none;
   background:
+    linear-gradient(var(--bg-dim), var(--bg-dim)),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E") 0 0 / 180px repeat,
     var(--texture) 0 0 / 760px repeat,
     var(--paper);
@@ -962,15 +966,24 @@ html.has-cursor-dot :is(input:not([type="checkbox"]):not([type="radio"]), textar
 /* telas ultra wide: mais zoom para a foto cobrir a largura toda */
 @media (min-aspect-ratio: 13/5) { .hero__bg img { --z: 2.6; } }
 
-/* ---------- Acompanhe-me: últimos posts do Instagram -------------------- */
-.insta-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; position: relative; z-index: 1; }
-.insta-post { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--gray); color: #fff; text-decoration: none; }
+/* ---------- Acompanhe-me: bento com os 3 últimos posts ----------------- */
+/* um post grande à esquerda (2 linhas) e dois menores empilhados à direita */
+.insta-bento {
+  list-style: none; padding: 0; margin: 0; position: relative; z-index: 1;
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 8px; aspect-ratio: 16 / 9; max-height: 82svh;
+}
+.insta-bento > li:first-child { grid-row: span 2; }
+.insta-post { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; background: var(--gray); color: #fff; text-decoration: none; }
 .insta-post img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.insta-post--empty { display: grid; place-items: center; background: #d6d2cb; color: #8f8a83; }
+[data-theme='dark'] .insta-post--empty { background: #1f1c1a; color: #4d4843; }
+.insta-post--empty .icon { width: clamp(1.8rem, 3vw, 2.6rem); height: auto; }
 .insta-post__tag {
   position: absolute; top: .6rem; left: .6rem; padding: .2rem .5rem; font-size: .68rem; font-weight: 600;
   letter-spacing: .08em; text-transform: uppercase; background: rgba(0, 0, 0, .55); color: #fff;
 }
-/* legenda aparece por cima, de baixo para cima, ao passar o mouse */
+/* legenda aparece por cima ao passar o mouse */
 .insta-post__caption {
   position: absolute; inset: auto 0 0 0; padding: 2.4rem 1rem 1rem; font-size: .9rem; line-height: 1.45;
   background: linear-gradient(to top, rgba(0, 0, 0, .8), transparent);
@@ -981,11 +994,70 @@ html.has-cursor-dot :is(input:not([type="checkbox"]):not([type="radio"]), textar
 .insta-post:hover .insta-post__caption, .insta-post:focus-visible .insta-post__caption { opacity: 1; transform: none; }
 .insta-post:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 @media (hover: none) { .insta-post__caption { display: none; } }
-.insta-empty { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
-.insta-empty .lead { max-width: 34rem; }
 @media (max-width: 47.5em) {
-  /* celular: posts lado a lado, rolando para o lado */
-  .insta-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); scroll-padding-inline: var(--pad); }
-  .insta-grid > * { scroll-snap-align: start; }
+  /* celular: o grande em cima (quadrado) e os dois menores lado a lado */
+  .insta-bento { aspect-ratio: auto; max-height: none; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
+  .insta-bento > li:first-child { grid-row: auto; grid-column: span 2; aspect-ratio: 1; }
+  .insta-bento > li:not(:first-child) { aspect-ratio: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .insta-post img, .insta-post__caption { transition: none; } }
+
+/* ---------- Menu em slots: todos os itens com a mesma largura ---------- */
+@media (min-width: 56.3em) {
+  .nav { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; }
+  .nav__link { display: flex; justify-content: center; padding: .5rem .9rem; text-align: center; white-space: nowrap; }
+  .nav__link::after { content: none; }
+  .nav__label { position: relative; }
+  .nav__label::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px;
+    background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--ease);
+  }
+  .nav__link:hover .nav__label::after, .nav__link.active .nav__label::after { transform: scaleX(1); }
+}
+
+/* hero: "Vestir" e "história" em branco */
+.hero__title-em { color: #fff; }
+
+/* ---------- Botão de adicionar à sacola: laranja com detalhes pretos ---- */
+:root { --orange: #ff7a1a; --orange-deep: #e5620a; }
+.bag-quick { background: var(--orange); border-color: #0c0a09; color: #0c0a09; box-shadow: none; }
+.bag-quick:hover { background: var(--orange-deep); }
+.bag-quick__sign { background: #0c0a09; color: var(--orange); border: 1.5px solid var(--orange); }
+.bag-quick__sign .icon { width: .62rem; height: .62rem; }
+.bag-quick--on { background: #0c0a09; border-color: #0c0a09; color: var(--orange); }
+.bag-quick--on .bag-quick__sign { background: var(--orange); color: #0c0a09; border-color: #0c0a09; }
+/* botões grandes de adicionar à sacola (página da peça e look completo) */
+.btn.btn--bag { background: var(--orange); border-color: #0c0a09; color: #0c0a09; }
+.btn.btn--bag:hover { background: var(--orange-deep); border-color: #0c0a09; color: #0c0a09; }
+.btn.btn--bag.btn--on, .btn.btn--bag.btn--on:hover { background: #0c0a09; border-color: #0c0a09; color: var(--orange); }
+[data-theme='dark'] .btn.btn--bag.btn--on { border-color: var(--orange); }
+
+/* ---------- Ícones (Phosphor) e seta que troca no hover ----------------- */
+.icon { width: 1.1em; height: 1.1em; flex: none; vertical-align: -.15em; }
+.btn .icon, .tlink .icon { width: 1.15rem; height: 1.15rem; }
+.icon-swap { position: relative; display: inline-grid; width: 1.05em; height: 1.05em; flex: none; vertical-align: -.15em; }
+.icon-swap svg { grid-area: 1 / 1; width: 100%; height: 100%; transition: opacity .2s var(--ease), transform .25s var(--ease); }
+.icon-swap__hover { opacity: 0; transform: translateX(-4px); }
+:is(a, button, .pstack__card):hover > .icon-swap .icon-swap__rest,
+:is(a, button, .pstack__card):hover .icon-swap .icon-swap__rest,
+:is(a, button):focus-visible .icon-swap .icon-swap__rest { opacity: 0; transform: translate(3px, -3px); }
+:is(a, button, .pstack__card):hover .icon-swap .icon-swap__hover,
+:is(a, button):focus-visible .icon-swap .icon-swap__hover { opacity: 1; transform: none; }
+.btn .icon-swap { width: 1.1rem; height: 1.1rem; }
+@media (prefers-reduced-motion: reduce) { .icon-swap svg { transition: none; } }
+
+/* foto grande da peça em fundo branco, como nos cards */
+.piece__main, .piece__thumbs button { background: #fff; }
+
+/* ---------- Ritmo e títulos únicos para o site inteiro -----------------
+   --space-section: espaço entre seções (o mesmo em todas as páginas).
+   Títulos de seção (.block__title e .section-title) têm o mesmo estilo. */
+:root { --space-section: clamp(5rem, 9vw, 10rem); }
+.block { padding-top: calc(var(--space-section) * .6); margin-top: calc(var(--space-section) * .4); }
+.hero { margin-bottom: calc(var(--space-section) * .8); }
+.page { padding-bottom: calc(var(--space-section) * .6); }
+.section-title {
+  font: 800 italic min(clamp(2rem, 4.4vw, 3.4rem), 100cqi / 8.6)/.95 var(--display);
+  text-transform: uppercase; letter-spacing: -.005em; color: var(--ink);
+  border-top: 0; padding-top: 0; margin: var(--space-section) 0 1.6rem;
+}
