@@ -5,7 +5,8 @@
 // convite para seguir o perfil.
 // Endereço: /.netlify/functions/instagram
 //
-// Funciona com os dois tipos de token da Meta:
+// Fonte principal: feed JSON do Behold (variável BEHOLD_FEED_URL), sem token.
+// Alternativa: token da Meta (INSTAGRAM_TOKEN), que funciona com os dois tipos:
 //  1. Token do "API setup with Unified login" (apps novos): chamadas em
 //     graph.facebook.com, com o ID da conta do Instagram no lugar de /me.
 //     O ID é descoberto sozinho (ou pode ser fixado em INSTAGRAM_USER_ID).
@@ -82,10 +83,67 @@ async function fetchMedia(token: string, log: string[]): Promise<Media[] | undef
   return r.data.data
 }
 
+// ---------- Behold (behold.so) ----------
+// Feed JSON do Behold: o Behold guarda o acesso ao Instagram e renova sozinho.
+// Basta colocar o endereço do feed (https://feeds.behold.so/XXXX) na variável
+// BEHOLD_FEED_URL do Netlify. Tem prioridade sobre o INSTAGRAM_TOKEN.
+type BeholdSize = { mediaUrl: string; width: number; height: number }
+type BeholdPost = {
+  id: string
+  timestamp: string
+  permalink: string
+  mediaType: 'IMAGE' | 'VIDEO' | 'CAROUSEL_ALBUM'
+  isReel?: boolean
+  mediaUrl?: string
+  thumbnailUrl?: string
+  caption?: string
+  sizes?: { small?: BeholdSize; medium?: BeholdSize; large?: BeholdSize; full?: BeholdSize }
+}
+
+async function fromBehold(feedUrl: string, log: string[]) {
+  const r = await fetch(feedUrl)
+  let data: any = null
+  try {
+    data = await r.json()
+  } catch {
+    /* resposta sem JSON */
+  }
+  const list: BeholdPost[] = Array.isArray(data?.posts) ? data.posts : Array.isArray(data) ? data : []
+  log.push(`behold: ${r.ok ? `ok, ${list.length} posts` : `erro ${r.status}`}`)
+  if (!r.ok) return undefined
+  return list.slice(0, 3).map((p) => ({
+    id: p.id,
+    url: p.permalink,
+    // as imagens do Behold já vêm otimizadas (webp); para vídeos, são a capa
+    image:
+      p.sizes?.large?.mediaUrl ??
+      p.sizes?.medium?.mediaUrl ??
+      (p.mediaType === 'VIDEO' ? p.thumbnailUrl : p.mediaUrl),
+    video: p.mediaType === 'VIDEO',
+    caption: (p.caption ?? '').slice(0, 160),
+    date: p.timestamp,
+  }))
+}
+
 export default async (req: Request) => {
   const debug = new URL(req.url).searchParams.has('debug')
+  const behold = process.env.BEHOLD_FEED_URL?.trim()
+  if (behold) {
+    const log: string[] = []
+    try {
+      const posts = await fromBehold(behold, log)
+      if (posts) return json(debug ? { posts, debug: log } : { posts }, debug ? 0 : 3600)
+    } catch (e) {
+      log.push(`behold falhou: ${(e as Error).message}`)
+    }
+    if (!process.env.INSTAGRAM_TOKEN) return json(debug ? { posts: [], debug: log } : { posts: [] }, debug ? 0 : 300)
+  }
   const token = process.env.INSTAGRAM_TOKEN?.trim()
-  if (!token) return json(debug ? { posts: [], debug: ['INSTAGRAM_TOKEN não configurado'] } : { posts: [] }, debug ? 0 : 300)
+  if (!token)
+    return json(
+      debug ? { posts: [], debug: ['BEHOLD_FEED_URL e INSTAGRAM_TOKEN não configurados'] } : { posts: [] },
+      debug ? 0 : 300,
+    )
   const log: string[] = []
   try {
     const media = await fetchMedia(token, log)
