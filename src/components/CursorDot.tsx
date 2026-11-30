@@ -48,7 +48,7 @@ export function CursorDot() {
       const t = e.target instanceof Element ? e.target : null
       el.classList.toggle('is-link', !!t?.closest('a, button, [role="button"], label, select, summary'))
       // sobre o rodapé vermelho a esfera fica preta, para não sumir
-      el.classList.toggle('is-on-red', !!t?.closest('.footer, .about-band'))
+      el.classList.toggle('is-on-red', !!t?.closest('.footer, .about-band, .red-band'))
       el.classList.toggle('is-text', !!t?.closest('input:not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"]'))
       if (!frame) frame = requestAnimationFrame(draw)
     }

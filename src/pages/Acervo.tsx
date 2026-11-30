@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { acervo } from '../data/content'
+import { acervo, kickers } from '../data/content'
 import { listPieces } from '../lib/api'
-import { CATEGORIES, sortSizes, waGeneral } from '../lib/format'
+import { CATEGORIES, sortSizes } from '../lib/format'
 import type { Piece } from '../lib/types'
 import { PieceCard } from '../components/PieceCard'
-import { LoadError, PageHead, WhatsButton, useAsync, useMeta } from '../components/ui'
+import { LoadError, useAsync, useMeta } from '../components/ui'
+import { PageHero } from '../components/PageHero'
+import { ContactCta } from '../components/ContactCta'
 
 type Key = 'cat' | 'tam' | 'cor' | 'mat' | 'disp'
 
@@ -51,8 +53,10 @@ export default function Acervo() {
   const active = Boolean(f.cat || f.tam || f.cor || f.mat || f.disp)
 
   return (
-    <div className="page">
-      <PageHead title="Acervo" lead={acervo.abertura} />
+    <div className="page page--cta">
+      <PageHero title="Acervo" kicker={kickers.acervo} lead={acervo.abertura}>
+        {!loading && pieces.length > 0 && <p className="page-hero__stat"><strong>{pieces.length}</strong> peças no acervo</p>}
+      </PageHero>
 
       <div className="filters" role="group" aria-label="Filtros do acervo">
         <div className="tabs" role="radiogroup" aria-label="Categoria">
@@ -144,9 +148,7 @@ export default function Acervo() {
         </div>
       )}
 
-      <div className="center">
-        <WhatsButton href={waGeneral()} variant="outline">Entre em contato pelo WhatsApp</WhatsButton>
-      </div>
+      <ContactCta title="Bora criar?" lead="Não achou a peça que precisa? Me conta a ideia da produção." />
     </div>
   )
 }

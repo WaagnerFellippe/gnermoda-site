@@ -1,19 +1,19 @@
 import { Fragment, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { contato, fotos, home } from '../data/content'
-import { instagramUrl, useContacts, useReferences } from '../lib/siteData'
+import { fotos, home } from '../data/content'
+import { useReferences } from '../lib/siteData'
 import { listPieces, listPublishedProjects } from '../lib/api'
-import { CATEGORIES, waGeneral } from '../lib/format'
+import { CATEGORIES } from '../lib/format'
 import { PieceCard } from '../components/PieceCard'
 import { ProjectStack } from '../components/ProjectStack'
 import { HeroScene } from '../components/HeroScene'
 import { InstagramFeed } from '../components/InstagramFeed'
-import { ContactPile } from '../components/ContactPile'
-import { ButtonLink, ExternalLink, Img, SectionHead, TextLink, WhatsButton, useAsync, useMeta } from '../components/ui'
+import { ContactCta } from '../components/ContactCta'
+import { Painted } from '../components/PageHero'
+import { ButtonLink, Img, SectionHead, TextLink, useAsync, useMeta } from '../components/ui'
 
 
 export default function Home() {
-  const contacts = useContacts()
   useMeta()
   const aboutRef = useRef<HTMLElement>(null)
   useAboutFeet(aboutRef)
@@ -41,9 +41,7 @@ export default function Home() {
           <p className="hero__kicker">{home.heroKicker}</p>
           <h1 className="hero__title">
             {/* trechos entre *asteriscos* ficam em branco (Vestir, história) */}
-            {home.heroTitulo.split(/(\*[^*]+\*)/g).map((t, i) =>
-              t.startsWith('*') ? <span key={i} className="hero__title-em">{t.slice(1, -1)}</span> : t,
-            )}
+            <Painted text={home.heroTitulo} />
           </h1>
           <p className="lead">{home.heroTexto}</p>
           <div className="hero__actions">
@@ -135,21 +133,7 @@ export default function Home() {
 
       {/* Contato: título, texto e botões centralizados; embaixo, a pilha de
           peças que cai quando a seção aparece */}
-      <section className="block cta" aria-labelledby="h-contato">
-        <div className="cta__copy">
-          <h2 id="h-contato" className="block__title cta__title">Contato</h2>
-          <p className="lead">{contato.abertura}</p>
-          <p className="cta__desc">{contato.descricao}</p>
-          <div className="btn-row cta__actions">
-            <WhatsButton href={waGeneral()}>WhatsApp</WhatsButton>
-            <ButtonLink to="/contato">Contato</ButtonLink>
-          </div>
-          <p className="cta__handle">
-            <ExternalLink href={instagramUrl(contacts.instagram)}>@{contacts.instagram}</ExternalLink>
-          </p>
-        </div>
-        <ContactPile />
-      </section>
+      <ContactCta />
     </div>
   )
 }

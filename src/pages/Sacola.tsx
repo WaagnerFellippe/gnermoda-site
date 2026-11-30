@@ -6,7 +6,9 @@ import { bag, parseShared, shareUrl, useBag, waBag } from '../lib/bag'
 import { STATUS, byPosition, categoryLabel, pieceUrl, sizeLabel } from '../lib/format'
 import type { Piece } from '../lib/types'
 import { BagIcon } from '../components/Bag'
-import { ButtonLink, Img, LoadError, PageHead, StatusBadge, WhatsIcon, useAsync, useMeta } from '../components/ui'
+import { ButtonLink, Img, LoadError, StatusBadge, WhatsIcon, useAsync, useMeta } from '../components/ui'
+import { PageHero } from '../components/PageHero'
+import { kickers } from '../data/content'
 
 export default function Sacola() {
   const [params] = useSearchParams()
@@ -38,9 +40,10 @@ export default function Sacola() {
 
   return (
     <div className="page sacola">
-      <PageHead
+      <PageHero
+        size="sm"
         title={isShared ? 'Lista' : 'Sacola'}
-        star={false}
+        kicker={isShared ? 'Lista compartilhada' : kickers.sacola}
         lead={
           isShared
             ? 'Alguém compartilhou estas peças do acervo com você. Dá para pedir a locação direto daqui ou juntar à sua sacola.'

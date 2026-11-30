@@ -48,7 +48,7 @@ export function Layout() {
     let frame = 0
     const check = () => {
       frame = 0
-      const hero = document.querySelector('.hero')
+      const hero = document.querySelector('.hero, .page-hero')
       const h = document.querySelector<HTMLElement>('.topbar')?.offsetHeight ?? 0
       setOver(!!hero && hero.getBoundingClientRect().bottom > h)
       setStuck(window.scrollY > 2)

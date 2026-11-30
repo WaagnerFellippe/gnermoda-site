@@ -9,7 +9,8 @@ import { Arrow, Img } from './ui'
  * enquanto o próximo sobe por cima. O card que está sendo coberto recua e
  * escurece um pouco. Com "reduzir movimento" ligado, os cards só se empilham.
  */
-export function ProjectStack({ projects }: { projects: Project[] }) {
+export function ProjectStack({ projects, level = 3 }: { projects: Project[]; level?: 2 | 3 }) {
+  const H = level === 2 ? 'h2' : 'h3'
   const list = useRef<HTMLOListElement>(null)
 
   useEffect(() => {
@@ -61,11 +62,11 @@ export function ProjectStack({ projects }: { projects: Project[] }) {
             <div className="pstack__shade" aria-hidden="true" />
             <div className="pstack__body">
               {meta && <p className="pstack__meta">{meta}</p>}
-              <h3 className="pstack__title">
+              <H className="pstack__title">
                 <Link to={projectUrl(p)} className="pstack__link">
                   {p.title}
                 </Link>
-              </h3>
+              </H>
               {p.short_description && <p className="pstack__desc">{p.short_description}</p>}
               <span className="pstack__cta" aria-hidden="true">
                 Ver projeto <Arrow />

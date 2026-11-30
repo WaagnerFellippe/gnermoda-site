@@ -12,6 +12,16 @@ export const home = {
     'GNER.MODA é um arquivo vivo de moda e expressão visual. Entre peças, projetos e referências, o acervo se constrói através da pesquisa, da experimentação e de um olhar autoral sobre estilo e identidade.',
 }
 
+// Linha pequena acima do título de cada página (pode editar à vontade)
+export const kickers = {
+  acervo: 'Peças para locação',
+  looks: 'Combinações prontas do acervo',
+  projetos: 'Styling e direção de estilo',
+  referencias: 'Repertório e pesquisa',
+  contato: 'Parcerias, styling e locação',
+  sacola: 'Pedido de locação',
+}
+
 export const acervo = {
   abertura: 'Seleção de peças do acervo GNER.MODA disponíveis para locação, produções e editoriais.',
   vazio: 'Nenhuma peça com esses filtros. Limpe um filtro para ver mais.',

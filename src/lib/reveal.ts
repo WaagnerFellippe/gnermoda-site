@@ -10,10 +10,14 @@ const SELECTOR = [
   '.pcard-wrap', '.ref', '.refs-marquee', '.insta-bento > li', '.about-band__cutout',
   '.prow', '.look-card', '.piece__info > *', '.handle', '.empty',
   '.footer__col', '.footer__logo',
+  // páginas internas
+  '.gallery figure', '.credits dl > div', '.project__meta', '.project__text > p', '.about__text > p', '.about__photo',
+  '.channels > li', '.red-band__quote', '.red-band__actions', '.bag-row', '.look__grid > *', '.piece__gallery', '.specs',
+  '.request', '.addbag',
 ].join(',')
 
 /** elementos que nunca animam (já visíveis na abertura ou com animação própria) */
-const SKIP = '.hero, .pstack, .topbar, .cursor-dot, .refs-marquee .ref'
+const SKIP = '.hero, .page-hero, .pstack, .topbar, .cursor-dot, .refs-marquee .ref'
 
 export function startReveal() {
   if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return
@@ -44,7 +48,7 @@ export function startReveal() {
       seen.add(el)
       // itens em grade entram em sequência (cascata curta)
       const parent = el.parentElement
-      if (parent && /grid|refs|insta-bento|plist|looks-grid|footer__cols/.test(parent.className)) {
+      if (parent && /grid|refs|insta-bento|plist|looks-grid|footer__cols|gallery|about__photos|channels|credits/.test(parent.className)) {
         const i = Array.prototype.indexOf.call(parent.children, el)
         el.style.setProperty('--reveal-delay', `${(i % 4) * 80}ms`)
       }

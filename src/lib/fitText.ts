@@ -18,6 +18,7 @@ const SELECTOR = [
   '.request__title', '.ref__handle', '.ref__empty', '.ref__cta', '.pcard__name',
   '.nav__link', '.footer a', '.footer__title', '.tlink', '.btn', '.badge',
   '.pcard__meta', '.form__hint', '.look-card__title', '.bag-row__name', '.bag-row__meta', '.bag-link', '.crumbs', '.specs dt', '.specs dd', 'figcaption',
+  '.hero__kicker', '.channel__value', '.channel__label', '.red-band__quote', '.page-hero__stat', '.pstack__title', '.credits dd',
 ].join(',')
 
 const FITTED = 'data-fitted'

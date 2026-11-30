@@ -5,7 +5,10 @@ import { byPosition, lookUrl } from '../lib/format'
 import type { ImageRef, Look } from '../lib/types'
 import { BagIcon } from '../components/Bag'
 import { PieceCard } from '../components/PieceCard'
-import { ButtonLink, Img, LoadError, PageHead, TextLink, WhatsButton, useAsync, useMeta } from '../components/ui'
+import { ButtonLink, Img, LoadError, SectionHead, TextLink, WhatsButton, useAsync, useMeta } from '../components/ui'
+import { PageHero } from '../components/PageHero'
+import { ContactCta } from '../components/ContactCta'
+import { kickers } from '../data/content'
 import NotFound from './NotFound'
 
 /** Capa do look: a foto enviada no painel ou, sem ela, as fotos das peças lado a lado. */
@@ -38,8 +41,17 @@ export default function Looks() {
   useMeta('Looks', 'Looks prontos montados com peças do acervo GNER.MODA — alugue o look completo.')
   const { data, error, loading } = useAsync(() => listPublishedLooks(), [])
   return (
-    <div className="page">
-      <PageHead title="Looks" lead="Combinações montadas com peças do acervo. Leve o look inteiro para a sacola e peça tudo de uma vez." />
+    <div className="page page--cta">
+      <PageHero
+        title="Looks"
+        kicker={kickers.looks}
+        lead="Combinações montadas com peças do acervo. Leve o look inteiro para a sacola e peça tudo de uma vez."
+      >
+        <div className="hero__actions">
+          <ButtonLink to="/acervo" variant="ghost">Ver peças avulsas</ButtonLink>
+        </div>
+      </PageHero>
+      <section className="block block--first" aria-label="Looks">
       {error ? (
         <LoadError message={error} />
       ) : loading ? (
@@ -52,6 +64,8 @@ export default function Looks() {
       ) : (
         <div className="looks-grid">{data.map((l) => <LookCard key={l.id} look={l} />)}</div>
       )}
+      </section>
+      <ContactCta title="Bora criar?" lead="Quer um look montado para a sua produção? Me conta a ideia." />
     </div>
   )
 }
@@ -70,8 +84,8 @@ export function LookPage() {
   const allIn = lookCodes.length > 0 && lookCodes.every((c) => codes.includes(c))
 
   return (
-    <div className="page look">
-      <nav className="crumbs" aria-label="Caminho"><Link to="/looks">Looks</Link></nav>
+    <div className="page look page--cta">
+      <nav className="crumbs" aria-label="Caminho"><Link to="/looks">Looks</Link> / <span>{data.title}</span></nav>
       {data.status !== 'published' && <p className="notice">Pré-visualização: este look ainda não está publicado.</p>}
       <div className="look__grid">
         <LookCover look={data} sizes="(max-width: 900px) 100vw, 50vw" eager />
@@ -94,8 +108,13 @@ export function LookPage() {
           {allIn && <TextLink to="/sacola" red>Ver sacola ({codes.length})</TextLink>}
         </div>
       </div>
-      <h2 className="section-title">Peças do look</h2>
-      <div className="grid grid--4">{data.pieces.map((p) => <PieceCard key={p.id} piece={p} />)}</div>
+      <section className="block" aria-labelledby="h-pecas-look">
+        <SectionHead id="h-pecas-look" title="Peças do look">
+          <TextLink to="/looks">Ver outros looks</TextLink>
+        </SectionHead>
+        <div className="grid grid--4">{data.pieces.map((p) => <PieceCard key={p.id} piece={p} />)}</div>
+      </section>
+      <ContactCta title="Bora criar?" lead="Quer ajustar o look para a sua produção? Me chama." />
     </div>
   )
 }

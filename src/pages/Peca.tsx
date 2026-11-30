@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { acervo } from '../data/content'
-import { getPiece, listPublishedLooks } from '../lib/api'
+import { getPiece, listPieces, listPublishedLooks } from '../lib/api'
 import { imageUrl } from '../lib/supabase'
 import { STATUS, byPosition, categoryLabel, lookUrl, projectUrl, sizeLabel, waPiece } from '../lib/format'
 import type { Piece } from '../lib/types'
-import { Img, LoadError, StatusBadge, WhatsButton, WhatsIcon, useAsync, useMeta } from '../components/ui'
+import { Img, LoadError, SectionHead, StatusBadge, TextLink, WhatsButton, WhatsIcon, useAsync, useMeta } from '../components/ui'
+import { PieceCard } from '../components/PieceCard'
 import { DownloadIcon, ExternalArrow } from '../components/icons'
 import { AddToBag } from '../components/Bag'
 import NotFound from './NotFound'
@@ -30,6 +31,12 @@ function PieceView({ piece }: { piece: Piece }) {
   const tam = sizeLabel(piece.sizes)
   const { data: allLooks } = useAsync(() => listPublishedLooks().catch(() => []), [])
   const looks = (allLooks ?? []).filter((l) => l.pieces.some((p) => p.id === piece.id))
+  // mais peças da mesma categoria (as disponíveis primeiro)
+  const { data: all } = useAsync(() => listPieces().catch(() => []), [])
+  const related = (all ?? [])
+    .filter((p) => p.category === piece.category && p.id !== piece.id)
+    .sort((a, b) => Number(b.status === 'disponivel') - Number(a.status === 'disponivel'))
+    .slice(0, 4)
 
   const rows: [string, string | null | undefined][] = [
     ['Categoria', categoryLabel(piece.category)],
@@ -45,7 +52,7 @@ function PieceView({ piece }: { piece: Piece }) {
   return (
     <div className="page piece">
       <nav className="crumbs" aria-label="Caminho">
-        <Link to="/acervo">Acervo</Link> / <Link to={`/acervo?cat=${piece.category}`}>{categoryLabel(piece.category)}</Link>
+        <Link to="/acervo">Acervo</Link> / <Link to={`/acervo?cat=${piece.category}`}>{categoryLabel(piece.category)}</Link> / <span className="nowrap">{piece.code}</span>
       </nav>
 
       <div className="piece__grid">
@@ -115,6 +122,17 @@ function PieceView({ piece }: { piece: Piece }) {
           <RequestBox piece={piece} available={available} />
         </div>
       </div>
+
+      {related.length > 0 && (
+        <section className="block" aria-labelledby="h-mais">
+          <SectionHead id="h-mais" title={`Mais em ${categoryLabel(piece.category)}`}>
+            <TextLink to={`/acervo?cat=${piece.category}`}>Ver todas</TextLink>
+          </SectionHead>
+          <div className="grid grid--4">
+            {related.map((p) => <PieceCard key={p.id} piece={p} />)}
+          </div>
+        </section>
+      )}
     </div>
   )
 }
