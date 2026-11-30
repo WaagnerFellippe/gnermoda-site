@@ -8,7 +8,8 @@ import { PieceCard } from '../components/PieceCard'
 import { ProjectStack } from '../components/ProjectStack'
 import { HeroScene } from '../components/HeroScene'
 import { InstagramFeed } from '../components/InstagramFeed'
-import { ButtonLink, Img, SectionHead, Star, TextLink, WhatsButton, useAsync, useMeta } from '../components/ui'
+import { ContactPile } from '../components/ContactPile'
+import { ButtonLink, ExternalLink, Img, SectionHead, TextLink, WhatsButton, useAsync, useMeta } from '../components/ui'
 
 
 export default function Home() {
@@ -132,21 +133,22 @@ export default function Home() {
 
       <InstagramFeed />
 
-      <section className="block block--contact" aria-labelledby="h-contato">
-        <Star className="star--contact" />
-        <SectionHead id="h-contato" title="Contato">
-          <TextLink to="/contato">Falar com o Gner</TextLink>
-        </SectionHead>
-        <p className="lead">{contato.abertura}</p>
-        <p className="handle">
-          <a href={instagramUrl(contacts.instagram)} target="_blank" rel="noopener noreferrer">
-            @{contacts.instagram}
-          </a>
-        </p>
-        <div className="btn-row">
-          <ButtonLink to="/contato">Contato</ButtonLink>
-          <WhatsButton href={waGeneral()}>WhatsApp</WhatsButton>
+      {/* Contato: título, texto e botões centralizados; embaixo, a pilha de
+          peças que cai quando a seção aparece */}
+      <section className="block cta" aria-labelledby="h-contato">
+        <div className="cta__copy">
+          <h2 id="h-contato" className="block__title cta__title">Contato</h2>
+          <p className="lead">{contato.abertura}</p>
+          <p className="cta__desc">{contato.descricao}</p>
+          <div className="btn-row cta__actions">
+            <WhatsButton href={waGeneral()}>WhatsApp</WhatsButton>
+            <ButtonLink to="/contato">Contato</ButtonLink>
+          </div>
+          <p className="cta__handle">
+            <ExternalLink href={instagramUrl(contacts.instagram)}>@{contacts.instagram}</ExternalLink>
+          </p>
         </div>
+        <ContactPile />
       </section>
     </div>
   )

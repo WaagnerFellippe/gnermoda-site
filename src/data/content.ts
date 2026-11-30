@@ -36,6 +36,7 @@ export const referencias: { handle: string; url?: string; image?: string; w?: nu
 
 export const contato = {
   abertura: 'Parcerias, colaborações e dúvidas sobre locação.',
+  descricao: 'Styling para clipe, capa, editorial ou desfile, ou peças do acervo para a sua produção: me conta a ideia e a gente monta junto.',
 }
 
 export const sobreMim = {
