@@ -1145,3 +1145,19 @@ html.has-cursor-dot :is(input:not([type="checkbox"]):not([type="radio"]), textar
   .about-band__text { padding-top: 0; }
   .about-band__cutout { order: 1; margin: 2rem auto 0; height: min(62svh, 30rem); }
 }
+
+/* bordas côncavas: a borda de baixo sobe 13% no meio; os pés acompanham a curva */
+.about-band__cutout, .about-band__stage { bottom: 4.6%; }
+.about-band__inner { padding-block: clamp(6rem, 11vw, 9rem); }
+@media (max-width: 47.5em) {
+  .about-band__inner { padding: 4.5rem var(--pad) 0; }
+  .about-band__cutout { margin-bottom: 6.5%; }
+}
+@media (max-width: 47.5em) {
+  /* celular: o Gner fica preso no meio da curva de baixo (que sobe 6,7% ali) */
+  .about-band__inner { padding-bottom: calc(min(62svh, 30rem) + 2rem); }
+  .about-band__cutout { position: absolute; left: 50%; bottom: 6.67%; margin: 0; transform: translateX(-50%); }
+  .about-band__cutout.reveal { transform: translate(-50%, 12%); }
+  .about-band__cutout.reveal.is-in { transform: translateX(-50%); }
+}
+@media (max-width: 47.5em) { .about-band__cutout { bottom: 2.5%; } }

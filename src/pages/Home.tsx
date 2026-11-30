@@ -84,11 +84,12 @@ export default function Home() {
       {/* Sobre mim: faixa de ponta a ponta na cor principal, com o Gner recortado
           à direita e a cabeça vazando para fora da faixa */}
       <section className="block about-band" aria-labelledby="h-sobre">
-        {/* forma da faixa com bordas tortas e recortes curvos (estica com a seção) */}
+        {/* forma da faixa (estica com a seção) */}
         <svg className="about-band__shape" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          {/* celular: só as bordas tortas, sem recortes (a faixa é alta e estreita) */}
-          <path className="about-band__shape-m" d="M0 26 L1000 0 L1000 588 L0 600 Z" />
-          <path className="about-band__shape-d" d="M0 40 L400 47 C470 52 530 96 572 168 C606 120 640 70 690 38 L1000 26 L1000 570 L560 570 C505 570 445 540 380 482 C362 530 350 562 334 580 L0 586 Z" />
+          {/* bordas de cima e de baixo levemente curvas para dentro */}
+          <path className="about-band__shape-d" d="M0 0 Q500 80 1000 0 L1000 600 Q500 520 0 600 Z" />
+          {/* celular: a faixa é alta, então a curva é mais suave */}
+          <path className="about-band__shape-m" d="M0 0 Q500 30 1000 0 L1000 600 Q500 570 0 600 Z" />
         </svg>
         <div className="about-band__inner">
           <div className="about-band__text">
