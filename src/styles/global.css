@@ -1161,3 +1161,9 @@ html.has-cursor-dot :is(input:not([type="checkbox"]):not([type="radio"]), textar
   .about-band__cutout.reveal.is-in { transform: translateX(-50%); }
 }
 @media (max-width: 47.5em) { .about-band__cutout { bottom: 2.5%; } }
+
+/* sem círculo atrás do Gner; a foto ganha um tratamento monocromático
+   puxado para o vermelho da faixa, para conversar com o fundo */
+.about-band__stage { display: none; }
+.about-band__cutout { filter: grayscale(1) contrast(1.12) brightness(1.04) sepia(1) hue-rotate(-28deg) saturate(2.6); }
+.about-band__cutout { filter: contrast(1.08) url(#duo-red); }

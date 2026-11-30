@@ -97,8 +97,17 @@ export default function Home() {
             <p className="lead">{home.sobreResumo}</p>
             <ButtonLink to="/sobre-mim">Conheça a história</ButtonLink>
           </div>
-          {/* palco atrás do Gner: um círculo vermelho mais escuro o assenta na faixa */}
-          <span className="about-band__stage" aria-hidden="true" />
+          {/* duotone vermelho aplicado à foto (filtro SVG, sem custo de carregamento) */}
+          <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute' }}>
+            <filter id="duo-red" colorInterpolationFilters="sRGB">
+              <feColorMatrix type="matrix" values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 1 0" />
+              <feComponentTransfer>
+                <feFuncR type="table" tableValues="0.165 0.722 1" />
+                <feFuncG type="table" tableValues="0.027 0.141 0.890" />
+                <feFuncB type="table" tableValues="0.012 0.063 0.847" />
+              </feComponentTransfer>
+            </filter>
+          </svg>
           <img
             className="about-band__cutout"
             src="/static/gner/sobre-recorte.webp"
