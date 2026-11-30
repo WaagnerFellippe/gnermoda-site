@@ -8,6 +8,7 @@ import './styles/global.css'
 import App from './App'
 import { startFitText } from './lib/fitText'
 import { startSiteData } from './lib/siteData'
+import { startReveal } from './lib/reveal'
 
 // o navegador não devolve a posição antiga ao recarregar: o site sempre abre no topo
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
@@ -21,3 +22,4 @@ createRoot(document.getElementById('root')!).render(
 
 startSiteData()
 startFitText()
+startReveal()

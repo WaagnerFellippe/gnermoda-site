@@ -8,7 +8,7 @@ import { PieceCard } from '../components/PieceCard'
 import { ProjectStack } from '../components/ProjectStack'
 import { HeroScene } from '../components/HeroScene'
 import { InstagramFeed } from '../components/InstagramFeed'
-import { ButtonLink, Img, SectionHead, Star, TextLink, WhatsButton, staticImg, useAsync, useMeta } from '../components/ui'
+import { ButtonLink, Img, SectionHead, Star, TextLink, WhatsButton, useAsync, useMeta } from '../components/ui'
 import { ExternalArrow } from '../components/icons'
 
 
@@ -81,16 +81,24 @@ export default function Home() {
         )}
       </section>
 
-      <section className="block block--split" aria-labelledby="h-sobre">
-        <div>
-          <SectionHead id="h-sobre" title="Sobre mim">
-            <TextLink to="/sobre-mim">Ler sobre Gner</TextLink>
-          </SectionHead>
-          <p className="lead">{home.sobreResumo}</p>
-          <ButtonLink to="/sobre-mim">Conheça a história</ButtonLink>
-        </div>
-        <div className="block__media">
-          <Img image={staticImg(fotos.sobre[0].src, fotos.sobre[0].w, fotos.sobre[0].h, fotos.sobre[0].alt)} sizes="(max-width: 800px) 100vw, 40vw" className="bw" />
+      {/* Sobre mim: faixa de ponta a ponta na cor principal, com o Gner recortado
+          à direita e a cabeça vazando para fora da faixa */}
+      <section className="block about-band" aria-labelledby="h-sobre">
+        <div className="about-band__inner">
+          <div className="about-band__text">
+            <SectionHead id="h-sobre" title="Sobre mim" />
+            <p className="lead">{home.sobreResumo}</p>
+            <ButtonLink to="/sobre-mim">Conheça a história</ButtonLink>
+          </div>
+          <img
+            className="about-band__cutout"
+            src="/static/gner/sobre-recorte.webp"
+            width={468}
+            height={1600}
+            alt="Gner de regata de crochê, boné e calça branca"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </section>
 
