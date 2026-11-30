@@ -1167,3 +1167,47 @@ html.has-cursor-dot :is(input:not([type="checkbox"]):not([type="radio"]), textar
 .about-band__stage { display: none; }
 .about-band__cutout { filter: grayscale(1) contrast(1.12) brightness(1.04) sepia(1) hue-rotate(-28deg) saturate(2.6); }
 .about-band__cutout { filter: contrast(1.08) url(#duo-red); }
+
+/* ---------- Referências: degradê + desfoque, @ dentro da foto ---------- */
+.ref__media { margin-bottom: 0; }
+/* metade de baixo: transparente → preto e desfoque 0 → 24px */
+.ref__veil {
+  position: absolute; inset: 50% 0 0 0; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, .85));
+  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 90%); mask-image: linear-gradient(to bottom, transparent, #000 90%);
+}
+.ref__overlay {
+  position: absolute; inset: auto 0 0 0; z-index: 1; padding: 1rem;
+  display: flex; flex-direction: column; gap: .35rem;
+}
+.ref__media .ref__handle { color: #fff; font-size: min(1.05rem, 100cqi / 9); font-weight: 600; }
+.ref__media .ref__cta {
+  position: static; inset: auto; padding: 0; background: none;
+  font-size: .76rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--orange);
+  max-height: 0; opacity: 0; transform: translateY(6px); overflow: hidden;
+  transition: max-height .3s var(--ease), opacity .3s var(--ease), transform .3s var(--ease);
+}
+a.ref__card:hover .ref__cta, a.ref__card:focus-visible .ref__cta { max-height: 2em; opacity: 1; transform: none; }
+a.ref__card:hover .ref__handle { color: #fff; }
+.ref__caption { margin-top: .5rem; }
+@media (hover: none) { .ref__media .ref__cta { max-height: 2em; opacity: 1; transform: none; } }
+
+/* ---------- Acompanhe-me: bento sempre na largura toda ------------------ */
+.insta-bento { aspect-ratio: auto; height: min(calc(min(100vw - var(--pad) * 2, var(--max)) * .5), 80svh); max-height: none; }
+@media (max-width: 47.5em) { .insta-bento { height: auto; } }
+
+/* ---------- Sobre mim: mais compacto, o Gner perto do texto ------------- */
+.about-band__inner { min-height: clamp(22rem, 38vw, 32rem); padding-block: clamp(3.5rem, 6vw, 5rem); }
+.about-band__text { max-width: 34rem; }
+@media (min-width: 47.5em) {
+  /* o Gner logo depois da coluna de texto (34rem + espaço) */
+  .about-band__cutout { right: auto; left: min(calc(var(--pad) + 40rem), 58%); height: 112%; }
+}
+@media (max-width: 47.5em) {
+  /* celular: a foto em cima (com a cabeça vazando pelo topo) e o texto embaixo */
+  .about-band__inner { padding: 0 var(--pad) 3.5rem; }
+  .about-band__cutout { position: relative; left: auto; bottom: auto; transform: none; order: -1; margin: -3.5rem auto 1.5rem; height: min(58svh, 28rem); }
+  .about-band__cutout.reveal { transform: translateY(12%); }
+  .about-band__cutout.reveal.is-in { transform: none; }
+}

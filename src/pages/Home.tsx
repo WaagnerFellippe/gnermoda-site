@@ -9,7 +9,6 @@ import { ProjectStack } from '../components/ProjectStack'
 import { HeroScene } from '../components/HeroScene'
 import { InstagramFeed } from '../components/InstagramFeed'
 import { ButtonLink, Img, SectionHead, Star, TextLink, WhatsButton, useAsync, useMeta } from '../components/ui'
-import { ExternalArrow } from '../components/icons'
 
 
 export default function Home() {
@@ -155,6 +154,8 @@ export function RefGrid({ carousel = false }: { carousel?: boolean }) {
   const list = (copy = false) => (
     <ul className="refs" aria-hidden={copy || undefined}>
       {referencias.map((r) => {
+        // foto com degradê + desfoque na metade de baixo, o @ em branco por cima
+        // e, no hover, "Ver no Instagram" em laranja
         const media = (
           <div className="ref__media">
             {r.path && r.width && r.height ? (
@@ -165,23 +166,18 @@ export function RefGrid({ carousel = false }: { carousel?: boolean }) {
             ) : (
               <span className="ref__empty">{r.handle}</span>
             )}
-            {r.url && (
-              <span className="ref__cta" aria-hidden="true">
-                <span className="ref__cta-long">{/instagram\.com/i.test(r.url) ? 'Ver no Instagram' : 'Ver perfil'} <ExternalArrow /></span>
-                <span className="ref__cta-short">{/instagram\.com/i.test(r.url) ? 'Instagram' : 'Perfil'} <ExternalArrow /></span>
-              </span>
-            )}
+            <span className="ref__veil" aria-hidden="true" />
+            <span className="ref__overlay">
+              <span className="ref__handle">{r.handle}</span>
+              {r.url && (
+                <span className="ref__cta" aria-hidden="true">
+                  {/instagram\.com/i.test(r.url) ? 'Ver no Instagram' : 'Ver perfil'}
+                </span>
+              )}
+            </span>
           </div>
         )
-        const text = (
-          <>
-            <span className="ref__handle">
-              {r.handle}
-              {r.url && <span className="ref__arrow" aria-hidden="true">{'\u2060'}<ExternalArrow /></span>}
-            </span>
-            {r.caption && <span className="ref__caption">{r.caption}</span>}
-          </>
-        )
+        const text = r.caption ? <span className="ref__caption">{r.caption}</span> : null
         return (
           <li key={r.id} className="ref">
             {r.url ? (
