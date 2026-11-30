@@ -89,6 +89,14 @@ async function start(el: HTMLDivElement): Promise<() => void> {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const items = [...el.querySelectorAll<HTMLElement>('.pile__item')]
   const engine = Engine.create({ gravity: { x: 0, y: 1.1 } })
+  // altura da área = o que a pilha ocupa nessa largura (soma das áreas das
+  // peças ÷ largura ÷ aproveitamento), para ela assentar logo abaixo do texto
+  const fit = () => {
+    const area = items.reduce((s, n) => s + n.offsetWidth * n.offsetHeight * (n.classList.contains('pile__item--dot') ? 0.785 : 0.92), 0)
+    const h = Math.round(area / (el.clientWidth * (el.clientWidth < 760 ? 0.74 : 0.55)))
+    el.style.height = `${Math.min(640, Math.max(180, h))}px`
+  }
+  fit()
   let W = el.clientWidth
   let H = el.clientHeight
 
@@ -190,7 +198,8 @@ async function start(el: HTMLDivElement): Promise<() => void> {
   el.addEventListener('pointerdown', onDown)
 
   const ro = new ResizeObserver(() => {
-    if (Math.abs(el.clientWidth - W) < 2 && Math.abs(el.clientHeight - H) < 2) return
+    if (Math.abs(el.clientWidth - W) < 2) return
+    fit()
     W = el.clientWidth
     H = el.clientHeight
     buildWalls()

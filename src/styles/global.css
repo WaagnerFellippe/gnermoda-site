@@ -1271,3 +1271,19 @@ a.ref__card:hover .ref__handle { color: #fff; }
 .page--home { padding-bottom: 0; }
 .page--home + .footer, main:has(.page--home) + .footer { margin-top: 0; } /* a pilha encosta no rodapé */
 @media (max-width: 47.5em) { .pile { height: 22rem; --dot: 58px; } }
+/* pilha: as peças não são cortadas no topo enquanto caem, e a área sobe por
+   trás do texto para a pilha assentar logo abaixo dos botões */
+.pile { overflow: visible; overflow-x: clip; margin-top: calc(-1 * clamp(6rem, 12vw, 11rem)); height: clamp(18rem, 30vw, 27rem); pointer-events: auto; }
+.cta__copy { pointer-events: none; }
+.cta__copy a, .cta__copy button { pointer-events: auto; }
+@media (max-width: 47.5em) { .pile { margin-top: -3rem; height: 19rem; } }
+/* a pilha fica logo abaixo do texto, sem passar por cima dele; as peças
+   caem por trás do texto até assentar */
+.block.cta { isolation: isolate; }
+.cta__copy { z-index: 3; }
+.pile { z-index: 0; margin-top: clamp(1rem, 2vw, 2rem); height: clamp(16rem, 23vw, 22rem); }
+@media (max-width: 47.5em) { .pile { margin-top: 1.5rem; height: 19rem; } }
+/* telas médias: a pilha fica mais alta (mesmas peças em menos largura) */
+@media (min-width: 47.5em) and (max-width: 100em) { .pile { height: 24rem; } }
+@media (min-width: 47.5em) and (max-width: 80em) { .pile { height: 25rem; } }
+@media (max-width: 47.5em) { .pile { height: 20rem; } }
