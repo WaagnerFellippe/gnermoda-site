@@ -1211,3 +1211,28 @@ a.ref__card:hover .ref__handle { color: #fff; }
   .about-band__cutout.reveal { transform: translateY(12%); }
   .about-band__cutout.reveal.is-in { transform: none; }
 }
+
+/* ---------- Sobre mim: texto + Gner centralizados como um grupo ---------
+   --band-h: altura da faixa; o Gner tem 112% dela (a cabeça vaza por cima)
+   e os pés ficam na curva de baixo (--feet, calculado em Home.tsx). */
+.about-band { --band-h: clamp(22rem, 36vw, 30rem); }
+.about-band__inner {
+  display: flex; justify-content: center; align-items: center; gap: clamp(2rem, 6vw, 7rem);
+  min-height: var(--band-h); padding-block: clamp(3rem, 5vw, 4.5rem);
+}
+.about-band__text { flex: 0 1 34rem; }
+.about-band__figure { position: relative; flex: none; align-self: stretch; width: calc(var(--band-h) * 1.12 * .2925); margin-block: calc(-1 * clamp(3rem, 5vw, 4.5rem)); }
+.about-band__figure .about-band__cutout {
+  position: absolute; left: 0; right: auto; bottom: var(--feet, 6%);
+  height: calc(var(--band-h) * 1.12); width: auto;
+}
+@media (max-width: 47.5em) {
+  .about-band__inner { flex-direction: column; align-items: stretch; min-height: 0; padding: 0 var(--pad) 3.5rem; gap: 0; }
+  .about-band__figure { order: -1; align-self: center; width: auto; margin: 0; }
+  .about-band__figure .about-band__cutout { position: relative; bottom: auto; margin: -3.5rem auto 1.5rem; height: min(58svh, 28rem); }
+  .about-band__text { flex: none; }
+}
+
+/* ---------- "Laranja" = cor principal (vermelho) ----------------------- */
+:root { --orange: #e8341c; --orange-deep: #c8240e; }
+.bag-quick, .btn.btn--bag { color: #0c0a09; }

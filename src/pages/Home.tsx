@@ -1,4 +1,4 @@
-import { Fragment } from 'react'
+import { Fragment, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { contato, fotos, home } from '../data/content'
 import { instagramUrl, useContacts, useReferences } from '../lib/siteData'
@@ -14,6 +14,8 @@ import { ButtonLink, Img, SectionHead, Star, TextLink, WhatsButton, useAsync, us
 export default function Home() {
   const contacts = useContacts()
   useMeta()
+  const aboutRef = useRef<HTMLElement>(null)
+  useAboutFeet(aboutRef)
   const pieces = useAsync(listPieces, [])
   const projects = useAsync(listPublishedProjects, [])
 
@@ -82,7 +84,7 @@ export default function Home() {
 
       {/* Sobre mim: faixa de ponta a ponta na cor principal, com o Gner recortado
           à direita e a cabeça vazando para fora da faixa */}
-      <section className="block about-band" aria-labelledby="h-sobre">
+      <section className="block about-band" aria-labelledby="h-sobre" ref={aboutRef}>
         {/* forma da faixa (estica com a seção) */}
         <svg className="about-band__shape" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           {/* bordas de cima e de baixo levemente curvas para dentro */}
@@ -107,15 +109,17 @@ export default function Home() {
               </feComponentTransfer>
             </filter>
           </svg>
-          <img
-            className="about-band__cutout"
-            src="/static/gner/sobre-recorte.webp"
-            width={468}
-            height={1600}
-            alt="Gner de regata de crochê, boné e calça branca"
-            loading="lazy"
-            decoding="async"
-          />
+          <div className="about-band__figure">
+            <img
+              className="about-band__cutout"
+              src="/static/gner/sobre-recorte.webp"
+              width={468}
+              height={1600}
+              alt="Gner de regata de crochê, boné e calça branca"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         </div>
       </section>
 
@@ -146,6 +150,39 @@ export default function Home() {
       </section>
     </div>
   )
+}
+
+/**
+ * Sobre mim: a borda de baixo da faixa é uma curva (sobe 80/600 da altura no
+ * meio). Calcula, pela posição do Gner, a altura da curva naquele ponto e
+ * coloca os pés exatamente nela (--feet), em qualquer largura de tela.
+ */
+function useAboutFeet(ref: React.RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const band = ref.current
+    if (!band) return
+    const update = () => {
+      const fig = band.querySelector<HTMLElement>('.about-band__figure')
+      if (!fig) return
+      const b = band.getBoundingClientRect()
+      const f = fig.getBoundingClientRect()
+      if (!b.width || !b.height) return
+      const x = Math.min(1, Math.max(0, (f.left + f.width / 2 - b.left) / b.width))
+      const curve = window.matchMedia('(max-width: 47.5em)').matches ? 30 : 80
+      // altura da curva naquele x, em px, convertida para % da figura
+      const rise = 2 * x * (1 - x) * (curve / 600) * b.height
+      const fromFigBottom = b.bottom - f.bottom
+      band.style.setProperty('--feet', `${Math.max(0, rise - fromFigBottom)}px`)
+    }
+    update()
+    const ro = new ResizeObserver(update)
+    ro.observe(band)
+    window.addEventListener('resize', update)
+    return () => {
+      ro.disconnect()
+      window.removeEventListener('resize', update)
+    }
+  }, [ref])
 }
 
 export function RefGrid({ carousel = false }: { carousel?: boolean }) {
@@ -201,7 +238,7 @@ export function RefGrid({ carousel = false }: { carousel?: boolean }) {
   if (!carousel) return list()
   // carrossel: a lista se repete em sequência para o giro não ter emenda e
   // sempre cobrir a tela toda; as cópias ficam escondidas de leitores de tela e do teclado
-  const copies = Math.max(2, Math.ceil(12 / referencias.length))
+  const copies = Math.max(2, Math.ceil(24 / referencias.length)) // cobre até telas de 5120px
   return (
     <div className="refs-marquee" style={{ ['--count' as string]: referencias.length, ['--copies' as string]: copies }}>
       <div className="refs-marquee__track">
