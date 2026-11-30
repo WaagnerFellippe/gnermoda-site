@@ -5,7 +5,7 @@ import { byPosition, lookUrl } from '../lib/format'
 import type { ImageRef, Look } from '../lib/types'
 import { BagIcon } from '../components/Bag'
 import { PieceCard } from '../components/PieceCard'
-import { Img, LoadError, Star, WhatsIcon, useAsync, useMeta } from '../components/ui'
+import { ButtonLink, Img, LoadError, PageHead, TextLink, WhatsButton, useAsync, useMeta } from '../components/ui'
 import NotFound from './NotFound'
 
 /** Capa do look: a foto enviada no painel ou, sem ela, as fotos das peças lado a lado. */
@@ -39,11 +39,7 @@ export default function Looks() {
   const { data, error, loading } = useAsync(() => listPublishedLooks(), [])
   return (
     <div className="page">
-      <Star className="star--corner" />
-      <header className="page-head">
-        <h1 className="page-title">Looks</h1>
-        <p className="lead">Combinações montadas com peças do acervo. Leve o look inteiro para a sacola e peça tudo de uma vez.</p>
-      </header>
+      <PageHead title="Looks" lead="Combinações montadas com peças do acervo. Leve o look inteiro para a sacola e peça tudo de uma vez." />
       {error ? (
         <LoadError message={error} />
       ) : loading ? (
@@ -51,7 +47,7 @@ export default function Looks() {
       ) : !data?.length ? (
         <div className="empty">
           <p>Os primeiros looks estão sendo montados.</p>
-          <div className="btn-row"><Link className="btn btn--solid" to="/acervo"><span>Ver o acervo</span></Link></div>
+          <div className="btn-row"><ButtonLink to="/acervo" variant="solid">Ver o acervo</ButtonLink></div>
         </div>
       ) : (
         <div className="looks-grid">{data.map((l) => <LookCard key={l.id} look={l} />)}</div>
@@ -86,18 +82,16 @@ export function LookPage() {
           <div className="btn-row">
             <button
               type="button"
-              className={`btn btn--solid${allIn ? ' btn--on' : ''}`}
+              className={`btn btn--bag${allIn ? ' btn--on' : ''}`}
               onClick={() => (allIn ? lookCodes.forEach((c) => bag.remove(c)) : bag.addMany(lookCodes))}
               aria-pressed={allIn}
             >
               <BagIcon filled={allIn} />
               <span>{allIn ? 'Look na sacola — remover' : 'Adicionar look completo à sacola'}</span>
             </button>
-            <a className="btn" href={waBag(data.pieces)} target="_blank" rel="noopener noreferrer">
-              <WhatsIcon /> <span>Pedir só este look</span>
-            </a>
+            <WhatsButton href={waBag(data.pieces)} variant="outline">Pedir só este look</WhatsButton>
           </div>
-          {allIn && <Link to="/sacola" className="tlink tlink--red">Ver sacola ({codes.length}) →</Link>}
+          {allIn && <TextLink to="/sacola" red>Ver sacola ({codes.length})</TextLink>}
         </div>
       </div>
       <h2 className="section-title">Peças do look</h2>

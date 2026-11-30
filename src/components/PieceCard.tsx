@@ -4,7 +4,9 @@ import type { Piece } from '../lib/types'
 import { BagQuick } from './Bag'
 import { Img, StatusBadge } from './ui'
 
-export function PieceCard({ piece }: { piece: Piece }) {
+/** level: nível do título do card (2 quando a lista vem logo abaixo do h1 da página) */
+export function PieceCard({ piece, level = 3 }: { piece: Piece; level?: 2 | 3 }) {
+  const Title = level === 2 ? 'h2' : 'h3'
   const img = byPosition(piece.piece_images)[0]
   const tam = sizeLabel(piece.sizes)
   return (
@@ -15,7 +17,7 @@ export function PieceCard({ piece }: { piece: Piece }) {
           <StatusBadge status={piece.status} />
         </div>
         <div className="pcard__info">
-          <h3 className="pcard__name">{piece.name}</h3>
+          <Title className="pcard__name">{piece.name}</Title>
           <p className="pcard__meta">
             {categoryLabel(piece.category)}
             {tam && <> · Tam. {tam}</>}

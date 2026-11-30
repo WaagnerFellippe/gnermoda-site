@@ -5,6 +5,9 @@ import type { ImageRef, PieceStatus } from '../lib/types'
 import { STATUS } from '../lib/format'
 import { site } from '../config/site'
 import { LOGO_PATH, LOGO_VIEWBOX } from '../assets/logo'
+import { ExternalArrow, NavArrow, WhatsIcon } from './icons'
+
+export { WhatsIcon } from './icons'
 
 /** Logo: assinatura GNER.MODA® em vetor. Herda a cor do texto (muda com o tema). */
 export function Logo({ className = '' }: { invert?: boolean; className?: string }) {
@@ -24,7 +27,8 @@ export function Star({ className = '' }: { className?: string }) {
   )
 }
 
-export const Arrow = () => <span className="arrow" aria-hidden="true">→</span>
+/** Mantido por compatibilidade: a seta de navegação do site. */
+export const Arrow = NavArrow
 
 /** Imagem com proporção reservada (sem “pulo” de layout). `src` aceita caminho do Storage ou /static sem extensão. */
 export function Img({
@@ -71,33 +75,78 @@ export function StatusBadge({ status }: { status: PieceStatus }) {
   return <span className={`badge badge--${status}${s.available ? '' : ' badge--off'}`}>{s.label}</span>
 }
 
-export function ButtonLink({ to, children, external = false }: { to: string; children: ReactNode; external?: boolean }) {
+type Variant = 'outline' | 'primary' | 'ghost' | 'solid'
+const btnClass = (variant: Variant) => `btn${variant === 'outline' ? '' : ` btn--${variant}`}`
+
+/**
+ * Botão que leva a outra página do site. Variantes: outline (padrão, contorno),
+ * primary (vermelho cheio), ghost (contorno claro, sobre fotos), solid (preto cheio).
+ */
+export function ButtonLink({ to, children, variant = 'outline', external = false }: { to: string; children: ReactNode; variant?: Variant; external?: boolean }) {
   return external ? (
-    <a className="btn" href={to} target="_blank" rel="noopener noreferrer">
+    <a className={btnClass(variant)} href={to} target="_blank" rel="noopener noreferrer">
       <span>{children}</span>
-      <Arrow />
+      <ExternalArrow />
     </a>
   ) : (
-    <Link className="btn" to={to}>
+    <Link className={btnClass(variant)} to={to}>
       <span>{children}</span>
-      <Arrow />
+      <NavArrow />
     </Link>
   )
 }
 
-export function TextLink({ to, children }: { to: string; children: ReactNode }) {
+/** Botão do WhatsApp (abre a conversa em nova aba). */
+export function WhatsButton({ href, children, variant = 'solid' }: { href: string; children: ReactNode; variant?: Variant }) {
   return (
-    <Link className="tlink" to={to}>
-      {children} <Arrow />
+    <a className={btnClass(variant)} href={href} target="_blank" rel="noopener noreferrer">
+      <WhatsIcon /> <span>{children}</span>
+    </a>
+  )
+}
+
+/** Link de texto para outra página do site. */
+export function TextLink({ to, children, red = false }: { to: string; children: ReactNode; red?: boolean }) {
+  return (
+    <Link className={`tlink${red ? ' tlink--red' : ''}`} to={to}>
+      {children} <NavArrow />
     </Link>
   )
 }
 
-export const WhatsIcon = () => (
-  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-    <path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z" />
-  </svg>
-)
+/** Link de texto para outro site (abre em nova aba). */
+export function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a className="tlink" href={href} target="_blank" rel="noopener noreferrer">
+      {children} <ExternalArrow />
+      <span className="sr-only"> (abre em nova aba)</span>
+    </a>
+  )
+}
+
+/** Cabeçalho de seção: título (h2) e, à direita, uma ação opcional. */
+export function SectionHead({ id, title, children }: { id: string; title: ReactNode; children?: ReactNode }) {
+  return (
+    <div className="block__head">
+      <h2 id={id} className="block__title">{title}</h2>
+      {children}
+    </div>
+  )
+}
+
+/** Cabeçalho de página: título (h1), texto de abertura e a estrela do canto. */
+export function PageHead({ title, lead, star = true, children }: { title: ReactNode; lead?: ReactNode; star?: boolean; children?: ReactNode }) {
+  return (
+    <>
+      {star && <Star className="star--corner" />}
+      <header className="page-head">
+        <h1 className="page-title">{title}</h1>
+        {lead && <p className="lead">{lead}</p>}
+        {children}
+      </header>
+    </>
+  )
+}
 
 /** Renderiza *trechos* em itálico (marcação usada no texto do Sobre mim). */
 export function Rich({ text }: { text: string }) {
@@ -139,7 +188,7 @@ export function LoadError({ message }: { message: string }) {
 /** Título da aba + meta description no navegador (os robôs de prévia recebem isso pelo Netlify). */
 export function useMeta(title?: string, description?: string) {
   useEffect(() => {
-    document.title = title ? `${title} — ${site.name}` : `${site.name} — Acervo, projetos e referências`
+    document.title = title ? `${title} — ${site.name}` : `${site.name} — Gner, stylist e direção de estilo`
     const d = document.querySelector('meta[name="description"]')
     if (d) d.setAttribute('content', description || site.description)
   }, [title, description])

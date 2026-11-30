@@ -5,7 +5,7 @@ import { listPieces } from '../lib/api'
 import { CATEGORIES, sortSizes, waGeneral } from '../lib/format'
 import type { Piece } from '../lib/types'
 import { PieceCard } from '../components/PieceCard'
-import { Arrow, LoadError, Star, WhatsIcon, useAsync, useMeta } from '../components/ui'
+import { LoadError, PageHead, WhatsButton, useAsync, useMeta } from '../components/ui'
 
 type Key = 'cat' | 'tam' | 'cor' | 'mat' | 'disp'
 
@@ -52,11 +52,7 @@ export default function Acervo() {
 
   return (
     <div className="page">
-      <Star className="star--corner" />
-      <header className="page-head">
-        <h1 className="page-title">Acervo</h1>
-        <p className="lead">{acervo.abertura}</p>
-      </header>
+      <PageHead title="Acervo" lead={acervo.abertura} />
 
       <div className="filters" role="group" aria-label="Filtros do acervo">
         <div className="tabs" role="radiogroup" aria-label="Categoria">
@@ -133,10 +129,10 @@ export default function Acervo() {
       </div>
 
       {error && <LoadError message={error} />}
-      <div className="grid grid--3">
+      <div className="grid grid--4">
         {loading && Array.from({ length: 6 }, (_, i) => <div key={i} className="skeleton skeleton--card" />)}
         {result.map((p) => (
-          <PieceCard key={p.id} piece={p} />
+          <PieceCard key={p.id} piece={p} level={2} />
         ))}
       </div>
       {!loading && !error && result.length === 0 && (
@@ -144,17 +140,12 @@ export default function Acervo() {
           <p>{acervo.vazio}</p>
           <button className="btn" onClick={clear}>
             <span>Limpar filtros</span>
-            <Arrow />
           </button>
         </div>
       )}
 
       <div className="center">
-        <a className="btn" href={waGeneral()} target="_blank" rel="noopener noreferrer">
-          <WhatsIcon />
-          <span>Entre em contato pelo WhatsApp</span>
-          <Arrow />
-        </a>
+        <WhatsButton href={waGeneral()} variant="outline">Entre em contato pelo WhatsApp</WhatsButton>
       </div>
     </div>
   )

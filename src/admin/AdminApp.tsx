@@ -39,15 +39,15 @@ export default function AdminApp() {
     isCurrentUserAdmin().then(setAdmin)
   }, [session])
 
-  if (session === undefined || (session && admin === undefined)) return <p className="a-center">Carregando…</p>
+  if (session === undefined || (session && admin === undefined)) return <main><p className="a-center">Carregando…</p></main>
   if (!session) return <Login />
   if (!admin)
     return (
-      <div className="a-center a-box">
+      <main className="a-center a-box">
         <h1>Sem permissão</h1>
         <p>A conta {session.user.email} entrou, mas não está autorizada como administradora do site.</p>
         <button className="a-btn" onClick={() => supabase.auth.signOut()}>Sair</button>
-      </div>
+      </main>
     )
 
   return (
@@ -104,6 +104,7 @@ function Login() {
   }
 
   return (
+    <main>
     <form className="a-center a-box a-login" onSubmit={submit}>
       <h1>GNER.MODA — painel</h1>
       <label>
@@ -118,5 +119,6 @@ function Login() {
       <button className="a-btn a-btn--primary" disabled={busy}>{busy ? 'Entrando…' : 'Entrar'}</button>
       <Link to="/" className="a-link">← Voltar ao site</Link>
     </form>
+    </main>
   )
 }

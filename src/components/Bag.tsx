@@ -1,22 +1,9 @@
 import { Link } from 'react-router-dom'
 import { bag, useBag } from '../lib/bag'
 import type { Piece } from '../lib/types'
+import { BagIcon, CheckIcon, NavArrow, PlusIcon } from './icons'
 
-/** Ícone de sacola (linha fina, herda a cor do texto). */
-export function BagIcon({ filled = false }: { filled?: boolean }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="bag-icon">
-      <path
-        d="M5.5 8.5h13l-1 11.2a1 1 0 0 1-1 .8H7.5a1 1 0 0 1-1-.8l-1-11.2Z"
-        fill={filled ? 'currentColor' : 'none'}
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-    </svg>
-  )
-}
+export { BagIcon } from './icons'
 
 /** Atalho da sacola no cabeçalho, com o número de peças. */
 export function BagLink({ onClick }: { onClick?: () => void }) {
@@ -39,7 +26,7 @@ export function AddToBag({ piece }: { piece: Piece }) {
     <div className="addbag">
       <button
         type="button"
-        className={`btn${inBag ? ' btn--on' : ''}`}
+        className={`btn btn--bag${inBag ? ' btn--on' : ''}`}
         aria-pressed={inBag}
         onClick={() => bag.toggle(piece.code)}
       >
@@ -48,7 +35,7 @@ export function AddToBag({ piece }: { piece: Piece }) {
       </button>
       {inBag && (
         <Link to="/sacola" className="tlink tlink--red">
-          Ver sacola ({codes.length}) →
+          Ver sacola ({codes.length}) <NavArrow />
         </Link>
       )}
     </div>
@@ -69,7 +56,7 @@ export function BagQuick({ piece }: { piece: Piece }) {
       onClick={() => bag.toggle(piece.code)}
     >
       <BagIcon filled={inBag} />
-      <span className="bag-quick__sign" aria-hidden="true">{inBag ? '✓' : '+'}</span>
+      <span className="bag-quick__sign" aria-hidden="true">{inBag ? <CheckIcon /> : <PlusIcon />}</span>
     </button>
   )
 }

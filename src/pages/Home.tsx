@@ -1,22 +1,22 @@
+import { Fragment, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { contato, fotos, home } from '../data/content'
 import { instagramUrl, useContacts, useReferences } from '../lib/siteData'
 import { listPieces, listPublishedProjects } from '../lib/api'
 import { CATEGORIES, waGeneral } from '../lib/format'
 import { PieceCard } from '../components/PieceCard'
-import { ProjectRow } from '../components/ProjectRow'
-import { ButtonLink, Img, Star, TextLink, WhatsIcon, staticImg, useAsync, useMeta } from '../components/ui'
+import { ProjectStack } from '../components/ProjectStack'
+import { HeroScene } from '../components/HeroScene'
+import { InstagramFeed } from '../components/InstagramFeed'
+import { ContactPile } from '../components/ContactPile'
+import { ButtonLink, ExternalLink, Img, SectionHead, TextLink, WhatsButton, useAsync, useMeta } from '../components/ui'
 
-const ATALHOS = [
-  { to: '/sobre-mim', label: 'Sobre mim' },
-  { to: '/acervo', label: 'Acervo' },
-  { to: '/projetos', label: 'Projetos' },
-  { to: '/referencias', label: 'Referências' },
-]
 
 export default function Home() {
   const contacts = useContacts()
   useMeta()
+  const aboutRef = useRef<HTMLElement>(null)
+  useAboutFeet(aboutRef)
   const pieces = useAsync(listPieces, [])
   const projects = useAsync(listPublishedProjects, [])
 
@@ -36,33 +36,30 @@ export default function Home() {
 
   return (
     <div className="page page--home">
-      <section className="hero">
-        <Star className="star--hero" />
-        <Star className="star--hero-low" />
-        <div className="hero__media">
-          <Img image={staticImg(fotos.hero.src, fotos.hero.w, fotos.hero.h, fotos.hero.alt)} sizes="(max-width: 800px) 100vw, 45vw" eager className="bw" />
+      <HeroScene alt={fotos.hero.alt}>
+        <div className="hero__copy">
+          <p className="hero__kicker">{home.heroKicker}</p>
+          <h1 className="hero__title">
+            {/* trechos entre *asteriscos* ficam em branco (Vestir, história) */}
+            {home.heroTitulo.split(/(\*[^*]+\*)/g).map((t, i) =>
+              t.startsWith('*') ? <span key={i} className="hero__title-em">{t.slice(1, -1)}</span> : t,
+            )}
+          </h1>
+          <p className="lead">{home.heroTexto}</p>
+          <div className="hero__actions">
+            <ButtonLink to="/acervo" variant="primary">Conheça o acervo</ButtonLink>
+            <ButtonLink to="/sobre-mim" variant="ghost">Sobre mim</ButtonLink>
+          </div>
         </div>
-        <div className="hero__text">
-          <nav className="hero__shortcuts" aria-label="Atalhos">
-            {ATALHOS.map((a) => (
-              <Link key={a.to} to={a.to}>
-                {a.label}
-              </Link>
-            ))}
-          </nav>
-          <p className="lead">{home.apresentacao}</p>
-          <ButtonLink to="/acervo">Conheça o acervo</ButtonLink>
-        </div>
-      </section>
+      </HeroScene>
 
       <section className="block" aria-labelledby="h-acervo">
-        <div className="block__head">
-          <h2 id="h-acervo" className="block__title">Acervo</h2>
+        <SectionHead id="h-acervo" title="Acervo">
           <TextLink to="/acervo">Ver peças</TextLink>
-        </div>
-        <div className="tabs" role="list">
+        </SectionHead>
+        <div className="tabs">
           {CATEGORIES.map((c) => (
-            <Link key={c.value} role="listitem" className="tab" to={`/acervo?cat=${c.value}`}>
+            <Link key={c.value} className="tab" to={`/acervo?cat=${c.value}`}>
               {c.label}
             </Link>
           ))}
@@ -75,70 +72,129 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="block" aria-labelledby="h-projetos">
-        <div className="block__head">
-          <h2 id="h-projetos" className="block__title">Projetos</h2>
-          <TextLink to="/projetos">Ver projetos</TextLink>
-        </div>
-        <div className="plist">
-          {projs.map((p) => (
-            <ProjectRow key={p.id} project={p} />
-          ))}
-          {!projects.loading && projs.length === 0 && <p className="muted">Novos projetos em breve.</p>}
-        </div>
+      <section className="block block--projects" aria-labelledby="h-projetos">
+        <SectionHead id="h-projetos" title="Projetos" />
+        {projs.length > 0 && <ProjectStack projects={projs} />}
+        {!projects.loading && projs.length === 0 && <p className="muted">Novos projetos em breve.</p>}
+        {projs.length > 0 && (
+          <div className="pstack__end">
+            <ButtonLink to="/projetos">Ver todos os projetos</ButtonLink>
+          </div>
+        )}
       </section>
 
-      <section className="block block--split" aria-labelledby="h-sobre">
-        <div>
-          <div className="block__head">
-            <h2 id="h-sobre" className="block__title">Sobre mim</h2>
-            <TextLink to="/sobre-mim">Ler sobre Gner</TextLink>
+      {/* Sobre mim: faixa de ponta a ponta na cor principal, com o Gner recortado
+          à direita e a cabeça vazando para fora da faixa */}
+      <section className="block about-band" aria-labelledby="h-sobre" ref={aboutRef}>
+        {/* forma da faixa (estica com a seção) */}
+        <svg className="about-band__shape" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          {/* bordas de cima e de baixo levemente curvas para dentro */}
+          <path className="about-band__shape-d" d="M0 0 Q500 80 1000 0 L1000 600 Q500 520 0 600 Z" />
+          {/* celular: a faixa é alta, então a curva é mais suave */}
+          <path className="about-band__shape-m" d="M0 0 Q500 30 1000 0 L1000 600 Q500 570 0 600 Z" />
+        </svg>
+        <div className="about-band__inner">
+          <div className="about-band__text">
+            <SectionHead id="h-sobre" title="Sobre mim" />
+            <p className="lead">{home.sobreResumo}</p>
+            <ButtonLink to="/sobre-mim">Conheça a história</ButtonLink>
           </div>
-          <p className="lead">{home.sobreResumo}</p>
-          <ButtonLink to="/sobre-mim">Conheça a história</ButtonLink>
-        </div>
-        <div className="block__media">
-          <Img image={staticImg(fotos.sobre[0].src, fotos.sobre[0].w, fotos.sobre[0].h, fotos.sobre[0].alt)} sizes="(max-width: 800px) 100vw, 40vw" className="bw" />
+          {/* duotone vermelho aplicado à foto (filtro SVG, sem custo de carregamento) */}
+          <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: 'absolute' }}>
+            <filter id="duo-red" colorInterpolationFilters="sRGB">
+              <feColorMatrix type="matrix" values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 1 0" />
+              <feComponentTransfer>
+                <feFuncR type="table" tableValues="0.165 0.722 1" />
+                <feFuncG type="table" tableValues="0.027 0.141 0.890" />
+                <feFuncB type="table" tableValues="0.012 0.063 0.847" />
+              </feComponentTransfer>
+            </filter>
+          </svg>
+          <div className="about-band__figure">
+            <img
+              className="about-band__cutout"
+              src="/static/gner/sobre-recorte.webp"
+              width={468}
+              height={1600}
+              alt="Gner de regata de crochê, boné e calça branca"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         </div>
       </section>
 
       <section className="block" aria-labelledby="h-ref">
-        <div className="block__head">
-          <h2 id="h-ref" className="block__title">Referências</h2>
+        <SectionHead id="h-ref" title="Referências">
           <TextLink to="/referencias">Ver referências</TextLink>
-        </div>
-        <RefGrid />
+        </SectionHead>
+        <RefGrid carousel />
       </section>
 
-      <section className="block block--contact" aria-labelledby="h-contato">
-        <Star className="star--contact" />
-        <div className="block__head">
-          <h2 id="h-contato" className="block__title">Contato</h2>
-          <TextLink to="/contato">Falar com o Gner</TextLink>
+      <InstagramFeed />
+
+      {/* Contato: título, texto e botões centralizados; embaixo, a pilha de
+          peças que cai quando a seção aparece */}
+      <section className="block cta" aria-labelledby="h-contato">
+        <div className="cta__copy">
+          <h2 id="h-contato" className="block__title cta__title">Contato</h2>
+          <p className="lead">{contato.abertura}</p>
+          <p className="cta__desc">{contato.descricao}</p>
+          <div className="btn-row cta__actions">
+            <WhatsButton href={waGeneral()}>WhatsApp</WhatsButton>
+            <ButtonLink to="/contato">Contato</ButtonLink>
+          </div>
+          <p className="cta__handle">
+            <ExternalLink href={instagramUrl(contacts.instagram)}>@{contacts.instagram}</ExternalLink>
+          </p>
         </div>
-        <p className="lead">{contato.abertura}</p>
-        <p className="handle">
-          <a href={instagramUrl(contacts.instagram)} target="_blank" rel="noopener noreferrer">
-            @{contacts.instagram}
-          </a>
-        </p>
-        <div className="btn-row">
-          <ButtonLink to="/contato">Contato</ButtonLink>
-          <a className="btn btn--solid" href={waGeneral()} target="_blank" rel="noopener noreferrer">
-            <WhatsIcon /> <span>WhatsApp</span>
-          </a>
-        </div>
+        <ContactPile />
       </section>
     </div>
   )
 }
 
-export function RefGrid() {
+/**
+ * Sobre mim: a borda de baixo da faixa é uma curva (sobe 80/600 da altura no
+ * meio). Calcula, pela posição do Gner, a altura da curva naquele ponto e
+ * coloca os pés exatamente nela (--feet), em qualquer largura de tela.
+ */
+function useAboutFeet(ref: React.RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const band = ref.current
+    if (!band) return
+    const update = () => {
+      const fig = band.querySelector<HTMLElement>('.about-band__figure')
+      if (!fig) return
+      const b = band.getBoundingClientRect()
+      const f = fig.getBoundingClientRect()
+      if (!b.width || !b.height) return
+      const x = Math.min(1, Math.max(0, (f.left + f.width / 2 - b.left) / b.width))
+      const curve = window.matchMedia('(max-width: 47.5em)').matches ? 30 : 80
+      // altura da curva naquele x, em px, convertida para % da figura
+      const rise = 2 * x * (1 - x) * (curve / 600) * b.height
+      const fromFigBottom = b.bottom - f.bottom
+      band.style.setProperty('--feet', `${Math.max(0, rise - fromFigBottom)}px`)
+    }
+    update()
+    const ro = new ResizeObserver(update)
+    ro.observe(band)
+    window.addEventListener('resize', update)
+    return () => {
+      ro.disconnect()
+      window.removeEventListener('resize', update)
+    }
+  }, [ref])
+}
+
+export function RefGrid({ carousel = false }: { carousel?: boolean }) {
   const referencias = useReferences()
   if (!referencias.length) return null
-  return (
-    <ul className="refs">
+  const list = (copy = false) => (
+    <ul className="refs" aria-hidden={copy || undefined}>
       {referencias.map((r) => {
+        // foto com degradê + desfoque na metade de baixo, o @ em branco por cima
+        // e, no hover, "Ver no Instagram" em laranja
         const media = (
           <div className="ref__media">
             {r.path && r.width && r.height ? (
@@ -149,28 +205,23 @@ export function RefGrid() {
             ) : (
               <span className="ref__empty">{r.handle}</span>
             )}
-            {r.url && (
-              <span className="ref__cta" aria-hidden="true">
-                <span className="ref__cta-long">{/instagram\.com/i.test(r.url) ? 'Ver no Instagram' : 'Ver perfil'} ↗</span>
-                <span className="ref__cta-short">{/instagram\.com/i.test(r.url) ? 'Instagram' : 'Perfil'} ↗</span>
-              </span>
-            )}
+            <span className="ref__veil" aria-hidden="true" />
+            <span className="ref__overlay">
+              <span className="ref__handle">{r.handle}</span>
+              {r.url && (
+                <span className="ref__cta" aria-hidden="true">
+                  {/instagram\.com/i.test(r.url) ? 'Ver no Instagram' : 'Ver perfil'}
+                </span>
+              )}
+            </span>
           </div>
         )
-        const text = (
-          <>
-            <span className="ref__handle">
-              {r.handle}
-              {r.url && <span className="ref__arrow" aria-hidden="true">{'\u2060'}↗</span>}
-            </span>
-            {r.caption && <span className="ref__caption">{r.caption}</span>}
-          </>
-        )
+        const text = r.caption ? <span className="ref__caption">{r.caption}</span> : null
         return (
           <li key={r.id} className="ref">
             {r.url ? (
               // o card inteiro (foto + nome) leva ao perfil
-              <a className="ref__card" href={r.url} target="_blank" rel="noopener noreferrer">
+              <a className="ref__card" href={r.url} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined}>
                 {media}
                 {text}
                 <span className="sr-only"> (abre em nova aba)</span>
@@ -185,5 +236,19 @@ export function RefGrid() {
         )
       })}
     </ul>
+  )
+  if (!carousel) return list()
+  // carrossel: a lista se repete em sequência para o giro não ter emenda e
+  // sempre cobrir a tela toda; as cópias ficam escondidas de leitores de tela e do teclado
+  const copies = Math.max(2, Math.ceil(24 / referencias.length)) // cobre até telas de 5120px
+  return (
+    <div className="refs-marquee" style={{ ['--count' as string]: referencias.length, ['--copies' as string]: copies }}>
+      <div className="refs-marquee__track">
+        {list()}
+        {Array.from({ length: copies - 1 }, (_, i) => (
+          <Fragment key={i}>{list(true)}</Fragment>
+        ))}
+      </div>
+    </div>
   )
 }

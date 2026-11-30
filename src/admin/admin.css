@@ -150,3 +150,4 @@
 .ref-photo__actions { display: grid; gap: .6rem; justify-items: start; flex: 1 1 14rem; min-width: 0; }
 .ed__alt { display: grid; gap: .3rem; font-size: .85rem; font-weight: 500; }
 .ed__alt small { color: var(--muted); font-weight: 400; }
+.a-login .a-link { display: inline-block; padding: .4rem 0; } /* área de toque mínima de 24px */

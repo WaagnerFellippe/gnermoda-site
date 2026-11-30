@@ -6,7 +6,7 @@ import { bag, parseShared, shareUrl, useBag, waBag } from '../lib/bag'
 import { STATUS, byPosition, categoryLabel, pieceUrl, sizeLabel } from '../lib/format'
 import type { Piece } from '../lib/types'
 import { BagIcon } from '../components/Bag'
-import { Img, LoadError, StatusBadge, WhatsIcon, useAsync, useMeta } from '../components/ui'
+import { ButtonLink, Img, LoadError, PageHead, StatusBadge, WhatsIcon, useAsync, useMeta } from '../components/ui'
 
 export default function Sacola() {
   const [params] = useSearchParams()
@@ -38,14 +38,15 @@ export default function Sacola() {
 
   return (
     <div className="page sacola">
-      <header className="page-head">
-        <h1 className="page-title">{isShared ? 'Lista' : 'Sacola'}</h1>
-        <p className="lead">
-          {isShared
+      <PageHead
+        title={isShared ? 'Lista' : 'Sacola'}
+        star={false}
+        lead={
+          isShared
             ? 'Alguém compartilhou estas peças do acervo com você. Dá para pedir a locação direto daqui ou juntar à sua sacola.'
-            : 'Junte as peças que você quer para a produção e envie um pedido só. O Gner confirma a disponibilidade com você.'}
-        </p>
-      </header>
+            : 'Junte as peças que você quer para a produção e envie um pedido só. O Gner confirma a disponibilidade com você.'
+        }
+      />
 
       {isShared && (
         <div className="notice">
@@ -73,8 +74,8 @@ export default function Sacola() {
           <p>{isShared ? 'As peças desta lista não estão mais no acervo.' : 'Sua sacola está vazia.'}</p>
           <p className="muted">No acervo, toque em <strong>+</strong> no canto de uma peça ou em “Adicionar à sacola” na página dela.</p>
           <div className="btn-row">
-            <Link className="btn btn--solid" to="/acervo"><span>Ver o acervo</span></Link>
-            <Link className="btn" to="/looks"><span>Ver looks prontos</span></Link>
+            <ButtonLink to="/acervo" variant="solid">Ver o acervo</ButtonLink>
+            <ButtonLink to="/looks">Ver looks prontos</ButtonLink>
           </div>
         </div>
       ) : (
