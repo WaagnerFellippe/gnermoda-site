@@ -1110,3 +1110,38 @@ html.has-cursor-dot :is(input:not([type="checkbox"]):not([type="radio"]), textar
 .about-band__cutout.reveal { transform: translate3d(0, 12%, 0); }
 .reveal.is-in { opacity: 1; transform: none; clip-path: inset(0 0 -20% 0); }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; clip-path: none; transition: none; } }
+
+/* ---------- Sobre mim: bordas curvas, Gner assentado na faixa ---------- */
+.block.about-band { background: transparent; position: relative; isolation: isolate; }
+.about-band__shape { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; fill: #e8341c; }
+.about-band__inner { padding-block: clamp(5rem, 10vw, 8rem) clamp(4rem, 8vw, 7rem); }
+/* o Gner mais para dentro, com os pés na borda de baixo (a borda fica a 5% do fim) */
+.about-band__cutout {
+  right: clamp(2rem, 16vw, 18rem); bottom: 5%; height: 124%;
+  /* tom levemente quente e contraste para casar com o vermelho */
+  filter: saturate(.92) contrast(1.06) sepia(.12);
+}
+.about-band__stage {
+  position: absolute; z-index: 0; bottom: 5%; right: clamp(-4rem, 9vw, 11rem);
+  width: clamp(16rem, 28vw, 28rem); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #c8240e 0%, #c8240e 58%, rgba(200, 36, 14, 0) 72%);
+  transform: translateY(28%); pointer-events: none;
+  clip-path: inset(0 0 28% 0); /* corta na linha do chão */
+}
+/* cursor sobre a faixa vermelha: preto no tema claro, branco no escuro */
+[data-theme='dark'] .cursor-dot.is-on-red { background: rgba(255, 255, 255, .7); }
+[data-theme='dark'] .cursor-dot.is-on-red.is-link { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .85); }
+@media (max-width: 47.5em) {
+  .about-band__inner { padding-top: 0; padding-bottom: 3.5rem; }
+  .about-band__cutout { right: auto; bottom: auto; height: min(58svh, 28rem); }
+  .about-band__stage { display: none; }
+}
+.about-band__shape-m { display: none; }
+@media (max-width: 47.5em) {
+  .about-band__shape-d { display: none; }
+  .about-band__shape-m { display: inline; }
+  /* celular: texto em cima e o Gner embaixo, com os pés na borda inferior */
+  .about-band__inner { padding: 3.5rem var(--pad) 0; display: flex; flex-direction: column; }
+  .about-band__text { padding-top: 0; }
+  .about-band__cutout { order: 1; margin: 2rem auto 0; height: min(62svh, 30rem); }
+}
