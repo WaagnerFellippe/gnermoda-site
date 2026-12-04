@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { contato, fotos, kickers, referenciasAbertura, sobreMim } from '../data/content'
 import { waGeneral } from '../lib/format'
 import { instagramUrl, useContacts } from '../lib/siteData'
@@ -6,10 +7,13 @@ import { EnvelopeIcon, ExternalArrow, InstagramIcon, WhatsIcon } from '../compon
 import { PageHero } from '../components/PageHero'
 import { ContactCta } from '../components/ContactCta'
 import { RedBand } from '../components/RedBand'
+import { HowItWorks } from '../components/HowItWorks'
 import { RefGrid } from './Home'
 
 export function SobreMim() {
   useMeta('Sobre mim', sobreMim.subtitulo)
+  // no celular o texto é longo: mostra os 3 primeiros parágrafos e um "continuar lendo"
+  const [full, setFull] = useState(false)
   return (
     <div className="page about page--cta">
       {/* o Gner recortado, em pé na porta de aço */}
@@ -28,12 +32,17 @@ export function SobreMim() {
       <section className="block block--first" aria-labelledby="h-historia">
         <SectionHead id="h-historia" title="Minha história" />
         <div className="about__grid">
-          <div className="about__text">
+          <div className={`about__text${full ? ' is-open' : ''}`} id="historia-texto">
             {sobreMim.paragrafos.map((p, i) => (
-              <p key={i}>
+              <p key={i} className={i >= 3 ? 'about__more' : undefined}>
                 <Rich text={p} />
               </p>
             ))}
+            {!full && sobreMim.paragrafos.length > 3 && (
+              <button type="button" className="btn about__readmore" aria-expanded={false} aria-controls="historia-texto" onClick={() => setFull(true)}>
+                <span>Continuar lendo</span>
+              </button>
+            )}
           </div>
           <div className="about__photos">
             {fotos.sobre.map((f) => (
@@ -56,7 +65,7 @@ export function SobreMim() {
         </div>
       </RedBand>
 
-      <ContactCta />
+      <ContactCta pile />
     </div>
   )
 }
@@ -84,7 +93,7 @@ export function Contato() {
     { label: 'E-mail', value: c.email, href: `mailto:${c.email}`, icon: <EnvelopeIcon />, external: false },
   ]
   return (
-    <div className="page contact page--cta">
+    <div className="page contact">
       <PageHero title="Contato" kicker={kickers.contato} lead={contato.abertura}>
         <div className="hero__actions">
           <WhatsButton href={waGeneral()} variant="primary">WhatsApp</WhatsButton>
@@ -111,7 +120,7 @@ export function Contato() {
         </ul>
       </section>
 
-      <ContactCta title="Bora criar?" lead={contato.descricao} desc="" contactButton={false} />
+      <HowItWorks title="Locação do acervo" />
     </div>
   )
 }

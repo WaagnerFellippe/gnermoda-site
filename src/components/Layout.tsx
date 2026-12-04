@@ -22,6 +22,17 @@ const NAV: { to: string; label: string; end?: boolean }[] = [
 export function Layout() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
+  const contacts = useContacts()
+
+  // menu do celular em tela cheia: trava a rolagem da página e fecha com Esc
+  useEffect(() => {
+    const root = document.documentElement
+    root.classList.toggle('menu-open', open)
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => { window.removeEventListener('keydown', onKey); root.classList.remove('menu-open') }
+  }, [open])
   useEffect(() => {
     setOpen(false)
     // toda página começa do topo, na hora (sem animação de rolagem)
@@ -78,7 +89,7 @@ export function Layout() {
       <a className="skip" href="#conteudo">
         Pular para o conteúdo
       </a>
-      <div className={`topbar ${open ? 'is-stuck' : over ? 'is-over' : clear ? 'is-clear' : stuck ? 'is-stuck' : ''}`}>
+      <div className={`topbar ${open ? 'is-over is-menu' : over ? 'is-over' : clear ? 'is-clear' : stuck ? 'is-stuck' : ''}`}>
       <header className="header">
         <Link to="/" className="header__logo" aria-label={`${site.name} — início`}>
           <WritingLogo playOnLoad={pathname === '/'} />
@@ -95,11 +106,17 @@ export function Layout() {
         </button>
         </div>
         <nav id="menu" className={`nav${open ? ' nav--open' : ''}`} aria-label="Principal">
-          {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.end} className="nav__link">
+          {NAV.map((n, i) => (
+            <NavLink key={n.to} to={n.to} end={n.end} className="nav__link" style={{ ['--i' as string]: i }}>
+              <span className="nav__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <span className="nav__label">{n.label}</span>
             </NavLink>
           ))}
+          {/* só no menu do celular: atalhos de contato no rodapé da tela */}
+          <div className="nav__extra">
+            <a href={waGeneral()} target="_blank" rel="noopener noreferrer" className="nav__handle nav__handle--wa">WhatsApp</a>
+            <a href={instagramUrl(contacts.instagram)} target="_blank" rel="noopener noreferrer" className="nav__handle">@{contacts.instagram}</a>
+          </div>
         </nav>
       </header>
       </div>

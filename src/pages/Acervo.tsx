@@ -8,6 +8,7 @@ import { PieceCard } from '../components/PieceCard'
 import { LoadError, useAsync, useMeta } from '../components/ui'
 import { PageHero } from '../components/PageHero'
 import { ContactCta } from '../components/ContactCta'
+import { HowItWorks } from '../components/HowItWorks'
 
 type Key = 'cat' | 'tam' | 'cor' | 'mat' | 'disp'
 
@@ -58,17 +59,18 @@ export default function Acervo() {
         {!loading && pieces.length > 0 && <p className="page-hero__stat"><strong>{pieces.length}</strong> peças no acervo</p>}
       </PageHero>
 
-      <div className="filters" role="group" aria-label="Filtros do acervo">
-        <div className="tabs" role="radiogroup" aria-label="Categoria">
-          <Chip on={!f.cat} onClick={() => set('cat', '')} kind="tab">
-            Todas
+      {/* categorias fora do bloco de filtros: assim ficam presas no topo durante a rolagem (celular) */}
+      <div className="tabs acervo-tabs" role="radiogroup" aria-label="Categoria">
+        <Chip on={!f.cat} onClick={() => set('cat', '')} kind="tab">
+          Todas
+        </Chip>
+        {CATEGORIES.map((c) => (
+          <Chip key={c.value} on={f.cat === c.value} onClick={() => set('cat', c.value)} kind="tab">
+            {c.label}
           </Chip>
-          {CATEGORIES.map((c) => (
-            <Chip key={c.value} on={f.cat === c.value} onClick={() => set('cat', c.value)} kind="tab">
-              {c.label}
-            </Chip>
-          ))}
-        </div>
+        ))}
+      </div>
+      <div className="filters" role="group" aria-label="Filtros do acervo">
 
         <div className="filters__row">
           <div className="chips" role="radiogroup" aria-label="Tamanho">
@@ -82,10 +84,12 @@ export default function Acervo() {
               </Chip>
             ))}
           </div>
+          {pieces.some((p) => p.status === 'disponivel') && (
           <label className="switch">
             <input type="checkbox" checked={f.disp} onChange={(e) => set('disp', e.target.checked ? '1' : '')} />
             <span>Só disponíveis</span>
           </label>
+          )}
           <button className="linkbtn" aria-expanded={more} onClick={() => setMore((m) => !m)}>
             {more ? 'Menos filtros' : 'Mais filtros'}
           </button>
@@ -148,6 +152,7 @@ export default function Acervo() {
         </div>
       )}
 
+      <HowItWorks />
       <ContactCta title="Bora criar?" lead="Não achou a peça que precisa? Me conta a ideia da produção." />
     </div>
   )

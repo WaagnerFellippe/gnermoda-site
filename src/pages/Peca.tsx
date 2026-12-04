@@ -7,6 +7,9 @@ import { STATUS, byPosition, categoryLabel, lookUrl, projectUrl, sizeLabel, waPi
 import type { Piece } from '../lib/types'
 import { Img, LoadError, SectionHead, StatusBadge, TextLink, WhatsButton, WhatsIcon, useAsync, useMeta } from '../components/ui'
 import { PieceCard } from '../components/PieceCard'
+import { PieceZoom } from '../components/PieceZoom'
+import { ContactCta } from '../components/ContactCta'
+import { PieceDock } from '../components/PieceDock'
 import { DownloadIcon, ExternalArrow } from '../components/icons'
 import { AddToBag } from '../components/Bag'
 import NotFound from './NotFound'
@@ -50,16 +53,14 @@ function PieceView({ piece }: { piece: Piece }) {
   ]
 
   return (
-    <div className="page piece">
+    <div className="page piece page--cta">
       <nav className="crumbs" aria-label="Caminho">
         <Link to="/acervo">Acervo</Link> / <Link to={`/acervo?cat=${piece.category}`}>{categoryLabel(piece.category)}</Link> / <span className="nowrap">{piece.code}</span>
       </nav>
 
       <div className="piece__grid">
         <div className="piece__gallery">
-          <div className="piece__main">
-            {img ? <Img image={img} sizes="(max-width: 900px) 100vw, 55vw" eager alt={img.alt || piece.name} /> : <span className="pcard__noimg">Sem foto</span>}
-          </div>
+          <PieceZoom images={images} current={current} onChange={setCurrent} name={piece.name} />
           {images.length > 1 && (
             <div className="piece__thumbs" role="tablist" aria-label="Fotos da peça">
               {images.map((im, i) => (
@@ -133,6 +134,9 @@ function PieceView({ piece }: { piece: Piece }) {
           </div>
         </section>
       )}
+
+      <PieceDock piece={piece} />
+      <ContactCta pile title="Bora criar?" lead="Gostou da peça? Me chama para combinar a locação ou montar o look completo." />
     </div>
   )
 }

@@ -14,7 +14,8 @@ export function PieceCard({ piece, level = 3 }: { piece: Piece; level?: 2 | 3 })
       <Link to={pieceUrl(piece)} className="pcard">
         <div className="pcard__media">
           {img ? <Img image={img} sizes="(max-width: 700px) 50vw, 30vw" alt={piece.name} /> : <span className="pcard__noimg">Sem foto</span>}
-          <StatusBadge status={piece.status} />
+          {/* "Sob consulta" é o padrão: só aparece o selo quando diz algo (disponível, reservada, alugada) */}
+          {piece.status !== 'sob_consulta' && <StatusBadge status={piece.status} />}
         </div>
         <div className="pcard__info">
           <Title className="pcard__name">{piece.name}</Title>

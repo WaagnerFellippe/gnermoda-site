@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { fotos, home } from '../data/content'
+import { contato, fotos, home } from '../data/content'
 import { useReferences } from '../lib/siteData'
 import { listPieces, listPublishedProjects } from '../lib/api'
 import { CATEGORIES } from '../lib/format'
@@ -133,7 +133,7 @@ export default function Home() {
 
       {/* Contato: título, texto e botões centralizados; embaixo, a pilha de
           peças que cai quando a seção aparece */}
-      <ContactCta />
+      <ContactCta pile desc={contato.descricao} />
     </div>
   )
 }
