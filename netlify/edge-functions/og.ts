@@ -8,7 +8,7 @@ const SITE = 'https://gnermoda.com'
 
 const CATEGORY: Record<string, string> = {
   superior: 'Superior', inferior: 'Inferior', conjuntos: 'Conjuntos',
-  externas: 'Externas', acessorios: 'Acessórios', calcados: 'Calçados',
+  externas: 'Externas', acessorios: 'Acessórios', bolsas: 'Bolsas', calcados: 'Calçados',
 }
 
 type Img = { path: string; position: number; is_cover?: boolean }
