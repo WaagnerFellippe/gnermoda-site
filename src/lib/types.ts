@@ -1,4 +1,4 @@
-export type PieceCategory = 'superior' | 'inferior' | 'conjuntos' | 'externas' | 'acessorios' | 'calcados'
+export type PieceCategory = 'superior' | 'inferior' | 'conjuntos' | 'externas' | 'acessorios' | 'bolsas' | 'calcados'
 export type PieceStatus = 'disponivel' | 'reservada' | 'alugada' | 'sob_consulta'
 export type ProjectStatus = 'draft' | 'published' | 'archived'
 

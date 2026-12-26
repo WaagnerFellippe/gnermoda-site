@@ -8,6 +8,7 @@ export const CATEGORIES: { value: PieceCategory; label: string }[] = [
   { value: 'conjuntos', label: 'Conjuntos' },
   { value: 'externas', label: 'Externas' },
   { value: 'acessorios', label: 'Acessórios' },
+  { value: 'bolsas', label: 'Bolsas' },
   { value: 'calcados', label: 'Calçados' },
 ]
 export const categoryLabel = (c: string) => CATEGORIES.find((x) => x.value === c)?.label ?? c
