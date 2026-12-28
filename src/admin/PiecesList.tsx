@@ -4,18 +4,20 @@ import { adminListPieces, updateRow } from '../lib/api'
 import { CATEGORIES, STATUS, byPosition, categoryLabel, pieceUrl, sizeLabel, slugify } from '../lib/format'
 import { imageUrl } from '../lib/supabase'
 import type { Piece, PieceStatus } from '../lib/types'
+import { useRefreshOnReturn, useRemembered } from './memory'
 
 export default function PiecesList() {
   const [items, setItems] = useState<Piece[] | null>(null)
   const [error, setError] = useState('')
-  const [q, setQ] = useState('')
-  const [cat, setCat] = useState('')
-  const [st, setSt] = useState('')
+  const [q, setQ] = useRemembered('acervo:busca')
+  const [cat, setCat] = useRemembered('acervo:categoria')
+  const [st, setSt] = useRemembered('acervo:status')
   const [savedId, setSavedId] = useState('')
 
   useEffect(() => {
     adminListPieces().then(setItems, (e: Error) => setError(e.message))
   }, [])
+  useRefreshOnReturn(adminListPieces, setItems)
 
   if (!items) return error ? <p className="a-error">{error}</p> : <p>Carregando…</p>
 

@@ -7,18 +7,21 @@ import { adminListProjects, updateRow } from '../lib/api'
 import { PROJECT_STATUS, coverOf, projectUrl } from '../lib/format'
 import { imageUrl } from '../lib/supabase'
 import type { Project, ProjectStatus } from '../lib/types'
+import { useRefreshOnReturn, useRemembered } from './memory'
 
 export default function ProjectsList() {
   const [items, setItems] = useState<Project[] | null>(null)
   const [error, setError] = useState('')
-  const [tab, setTab] = useState<'all' | ProjectStatus>('all')
-  const [q, setQ] = useState('')
+  const [savedTab, setTab] = useRemembered('projetos:aba')
+  const tab = (savedTab || 'all') as 'all' | ProjectStatus
+  const [q, setQ] = useRemembered('projetos:busca')
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }))
 
   const load = () => adminListProjects().then(setItems, (e: Error) => setError(e.message))
   useEffect(() => {
     load()
   }, [])
+  useRefreshOnReturn(adminListProjects, setItems)
 
   if (error) return <p className="a-error">{error}</p>
   if (!items) return <p>Carregando…</p>

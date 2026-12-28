@@ -12,6 +12,7 @@ import ReferenceEditor from './ReferenceEditor'
 import ContactsEditor from './ContactsEditor'
 import LooksList from './LooksList'
 import LookEditor from './LookEditor'
+import { ScrollMemory } from './memory'
 import './admin.css'
 
 export default function AdminApp() {
@@ -32,12 +33,15 @@ export default function AdminApp() {
     return () => data.subscription.unsubscribe()
   }, [])
 
+  // Ao voltar para a guia, o Supabase reenvia a mesma sessão. Só confere a permissão
+  // quando muda a pessoa; senão o painel recarregava e perdia o que estava aberto.
+  const userId = session === undefined ? undefined : (session?.user.id ?? null)
   useEffect(() => {
-    if (session === undefined) return
-    if (!session) return setAdmin(false)
+    if (userId === undefined) return
+    if (!userId) return setAdmin(false)
     setAdmin(undefined)
     isCurrentUserAdmin().then(setAdmin)
-  }, [session])
+  }, [userId])
 
   if (session === undefined || (session && admin === undefined)) return <main><p className="a-center">Carregando…</p></main>
   if (!session) return <Login />
@@ -52,6 +56,7 @@ export default function AdminApp() {
 
   return (
     <div className="admin">
+      <ScrollMemory />
       <header className="a-top">
         <Link to="/admin" className="a-brand">GNER.MODA <span>painel</span></Link>
         <nav>

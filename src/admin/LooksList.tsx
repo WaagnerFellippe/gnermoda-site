@@ -7,6 +7,7 @@ import { adminListLooks, updateLook } from '../lib/api'
 import { PROJECT_STATUS, byPosition, lookUrl } from '../lib/format'
 import { imageUrl } from '../lib/supabase'
 import type { Look } from '../lib/types'
+import { useRefreshOnReturn } from './memory'
 
 export default function LooksList() {
   const [items, setItems] = useState<Look[] | null>(null)
@@ -20,6 +21,7 @@ export default function LooksList() {
     document.title = 'Looks — painel'
     adminListLooks().then(setItems, (e: Error) => setError(e.message))
   }, [])
+  useRefreshOnReturn(adminListLooks, setItems)
 
   if (!items) return error ? <p className="a-error">{error}</p> : <p>Carregando…</p>
 

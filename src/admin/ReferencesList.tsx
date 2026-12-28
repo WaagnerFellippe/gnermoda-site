@@ -7,6 +7,7 @@ import { adminListReferences, deleteReference, updateReference } from '../lib/ap
 import { refreshSiteData, type Reference } from '../lib/siteData'
 import { imageUrl } from '../lib/supabase'
 import { removeFiles } from './images'
+import { useRefreshOnReturn } from './memory'
 
 export default function ReferencesList() {
   const [items, setItems] = useState<Reference[] | null>(null)
@@ -21,6 +22,7 @@ export default function ReferencesList() {
     document.title = 'Referências — painel'
     adminListReferences().then(setItems, (e: Error) => setError(e.message))
   }, [])
+  useRefreshOnReturn(adminListReferences, setItems)
 
   if (!items) return error ? <p className="a-error">{error}</p> : <p>Carregando…</p>
 
